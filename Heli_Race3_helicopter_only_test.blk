@@ -1,0 +1,5655 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+  player{
+    army:i=1
+    wing:t="t1_player01"
+    wing:t="t1_player02"
+    wing:t="t1_player03"
+    wing:t="t1_player04"
+    wing:t="t1_player05"
+    wing:t="t1_player06"
+    wing:t="t1_player07"
+    wing:t="t1_player08"
+    wing:t="t1_player09"
+    wing:t="t1_player10"
+    wing:t="t1_player11"
+    wing:t="t1_player12"
+    wing:t="t1_player13"
+    wing:t="t1_player14"
+    wing:t="t1_player15"
+    wing:t="t1_player16"
+    wing:t="t1_player17"
+  }
+
+  player_teamB{
+    army:i=2
+    wing:t="t2_player01"
+    wing:t="t2_player02"
+    wing:t="t2_player03"
+    wing:t="t2_player04"
+    wing:t="t2_player05"
+    wing:t="t2_player06"
+    wing:t="t2_player07"
+    wing:t="t2_player08"
+    wing:t="t2_player09"
+    wing:t="t2_player10"
+    wing:t="t2_player11"
+    wing:t="t2_player12"
+    wing:t="t2_player13"
+    wing:t="t2_player14"
+    wing:t="t2_player15"
+    wing:t="t2_player16"
+  }
+
+  mission{
+    name:t="Helicopter_race"
+    level:t="levels/air_skyscraper_city.bin"
+    type:t="domination"
+    environment:t="Day"
+    weather:t="clear"
+    missionDebriefing:t=""
+    missionBriefing:t=""
+    chapter:t="ffa"
+    gt_free_for_all:b=yes
+    locName:t="Heli_Race_3th"
+    gt_race:b=yes
+    gt_mp_tickets:b=no
+    openDiffLevels:b=yes
+    timeLimit:i=30
+    country_axis:t="germany"
+    country_allies:t="ussr"
+    raceLaps:i=1
+    raceWinners:i=1
+    raceForceCannotShoot:b=yes
+    noRespawns:b=no
+    scoreLimit:i=100000
+    deathPenaltyMul:r=0
+    campaign:t="pacific"
+    difficulty:t=""
+    optionalTakeOff:b=no
+
+    missionType{
+      _Dom:b=no
+      _Conq:b=no
+      _Bttl:b=no
+      _Bto:b=no
+      _Flc:b=no
+      _v1_race_straight:b=yes
+      _v1_race_inverted:b=yes
+      _v2_race_straight:b=no
+      _v2_race_inverted:b=no
+      _Conq1:b=no
+      _Conq2:b=no
+      _Conq3:b=no
+      _Conq4:b=no
+      _Conq5:b=no
+      _Conq6:b=no
+      _DBttl:b=no
+      _CnvA:b=no
+      _CnvB:b=no
+      _DBttlA:b=no
+      _DBttlB:b=no
+      _ArtDA:b=no
+      _ArtDB:b=no
+    }
+
+    customWeather{
+    }
+
+    tags{
+    }
+  }
+
+  atmosphere{
+    pressure:r=760
+    temperature:r=15
+  }
+
+  spectator_points{
+  }
+
+  cover_points{
+  }
+
+  aiParams{
+    aiEffectivenessViscosity:r=90
+    effectivenessDistances:p2=2500, 7000
+  }
+}
+
+imports{
+}
+
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  air_race_basic_template{
+    isCategory:b=yes
+    is_enabled:b=yes
+
+    miss_init_01{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        initMission{
+        }
+      }
+
+      conditions{
+        missionNamePostfix{
+          postfix:t="_v1_race_straight"
+        }
+      }
+
+      actions{
+        triggerDisable{
+          target:t="miss_init_02"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="missions/spawn_random"
+          spawnEffect:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          isStrictSpawn:b=yes
+          radius:r=-1
+          useExisting:b=no
+          isIndividual:b=no
+          removeAreas:b=no
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          resetStrictSpawnIndex:b=no
+          forceCreate:b=no
+          replaceAreas:b=no
+          target:t="respawn_v1"
+          team:t="Both"
+
+          tags{
+            air:b=no
+            helicopter:b=yes
+            tank:b=no
+            artillery:b=no
+            aaa:b=no
+          }
+        }
+
+        unitSetStealth{
+          set:b=yes
+          radius:r=0
+          target:t="air_defence_squad"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    miss_init_02{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        initMission{
+        }
+      }
+
+      conditions{
+        missionNamePostfix{
+          postfix:t="_v1_race_inverted"
+        }
+      }
+
+      actions{
+        triggerDisable{
+          target:t="miss_init_01"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="missions/spawn_random"
+          spawnEffect:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          isStrictSpawn:b=yes
+          radius:r=-1
+          useExisting:b=no
+          isIndividual:b=no
+          removeAreas:b=no
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          resetStrictSpawnIndex:b=no
+          forceCreate:b=no
+          replaceAreas:b=no
+          target:t="respawn_v2"
+          team:t="Both"
+          offset:p3=0, 0, 0
+
+          tags{
+            air:b=no
+            helicopter:b=yes
+            tank:b=no
+            artillery:b=no
+            aaa:b=no
+          }
+        }
+
+        unitSetStealth{
+          set:b=yes
+          radius:r=0
+          target:t="air_defence_squad"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    start_mission_straight{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=0
+        }
+      }
+
+      conditions{
+        missionNamePostfix{
+          postfix:t="_v1_race_straight"
+        }
+      }
+
+      actions{
+        triggerDisable{
+          target:t="start_mission_inverted"
+        }
+
+        missionSetTimeSpeed{
+          speed:r=0.01
+          realtimeTriggers:b=yes
+        }
+
+        beginRaceMode{
+          checkAreaPrefix:t="area_"
+          waypointsPrefix:t="area_"
+          winners:i=1
+          doubleWaypoints:b=yes
+          waypointScale:r=0.3
+          laps:i=1
+          respawnVerticalOffset:r=0
+          respawnForwardOffset:r=-100
+          statisticsScreenAfterFinish:b=yes
+          reverse:b=no
+          tankRace:b=no
+          isPathClosed:b=yes
+          defaultTimeToDisableWeapon:r=60
+        }
+
+        triggerEnable{
+          target:t="a_player_is_active_requirement"
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="players_squad"
+          targetableByAi:b=no
+          cannotShoot:b=yes
+          speed:r=400
+          lockSpeed:b=yes
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    start_mission_inverted{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=0
+        }
+      }
+
+      conditions{
+        missionNamePostfix{
+          postfix:t="_v1_race_inverted"
+        }
+      }
+
+      actions{
+        triggerDisable{
+          target:t="start_mission_straight"
+        }
+
+        missionSetTimeSpeed{
+          speed:r=0.01
+          realtimeTriggers:b=yes
+        }
+
+        beginRaceMode{
+          checkAreaPrefix:t="area_"
+          waypointsPrefix:t="area_"
+          winners:i=1
+          doubleWaypoints:b=yes
+          waypointScale:r=0.3
+          laps:i=1
+          respawnVerticalOffset:r=0
+          respawnForwardOffset:r=-100
+          statisticsScreenAfterFinish:b=yes
+          reverse:b=yes
+          tankRace:b=no
+          isPathClosed:b=yes
+          defaultTimeToDisableWeapon:r=60
+        }
+
+        triggerEnable{
+          target:t="a_player_is_active_requirement"
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="players_squad"
+          targetableByAi:b=no
+          cannotShoot:b=yes
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    a_player_is_active_requirement{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.1
+        }
+      }
+
+      conditions{
+        unitWhenStatus{
+          object_type:t="isActive"
+          check_objects:t="any"
+          object_marking:i=0
+          target_type:t="isAlive"
+          check_period:r=1
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="players_squad"
+        }
+      }
+
+      actions{
+        triggerEnable{
+          target:t="race_start_timer"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    race_start_timer{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=1
+        }
+      }
+
+      conditions{
+        varCompareInt{
+          var_value:t="start_timer_int"
+          value:i=0
+          comparasion_func:t="notLess"
+        }
+      }
+
+      actions{
+        varAddString{
+          value:t="@start_timer_int"
+          digits:i=2
+          var:t="start_hint_id_str"
+        }
+
+        playHint{
+          hintType:t="custom"
+          name:t="@start_hint_id_str"
+          action:t="show"
+          shouldFadeOut:b=no
+          time:r=-1
+          priority:i=0
+          isOverFade:b=no
+          target_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          shouldBlink:b=no
+        }
+
+        varModify{
+          operator:t="subAB"
+          value:r=1
+          var:t="start_timer_int"
+        }
+
+        varSetString{
+          value:t="hints/ffa_race_starts_in_"
+          var:t="start_hint_id_str"
+        }
+      }
+
+      else_actions{
+        missionSetTimeSpeed{
+          speed:r=1
+          realtimeTriggers:b=yes
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="players_squad"
+          speed:r=400
+          lockSpeed:b=yes
+          ignoreCollisions:b=yes
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          aerobaticsSmoke:i=1
+          object:t="t1_player01"
+          object:t="t1_player08"
+          object:t="t1_player15"
+          object:t="t2_player05"
+          object:t="t2_player12"
+          persistentAerobaticsSmoke:b=yes
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          aerobaticsSmoke:i=2
+          object:t="t1_player02"
+          object:t="t1_player09"
+          object:t="t1_player16"
+          object:t="t2_player06"
+          object:t="t2_player13"
+          persistentAerobaticsSmoke:b=yes
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          aerobaticsSmoke:i=3
+          object:t="t1_player03"
+          object:t="t1_player10"
+          object:t="t1_player17"
+          object:t="t2_player07"
+          object:t="t2_player14"
+          persistentAerobaticsSmoke:b=yes
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          aerobaticsSmoke:i=4
+          object:t="t1_player04"
+          object:t="t1_player11"
+          object:t="t2_player01"
+          object:t="t2_player08"
+          persistentAerobaticsSmoke:b=yes
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          aerobaticsSmoke:i=5
+          object:t="t1_player05"
+          object:t="t1_player12"
+          object:t="t2_player02"
+          object:t="t2_player09"
+          persistentAerobaticsSmoke:b=yes
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          aerobaticsSmoke:i=6
+          object:t="t1_player06"
+          object:t="t1_player13"
+          object:t="t2_player03"
+          object:t="t2_player10"
+          persistentAerobaticsSmoke:b=yes
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          aerobaticsSmoke:i=7
+          object:t="t1_player07"
+          object:t="t1_player14"
+          object:t="t2_player04"
+          object:t="t2_player11"
+          persistentAerobaticsSmoke:b=yes
+        }
+
+        triggerEnable{
+          target:t="race_shooting_enabled"
+        }
+
+        wait{
+          time:r=3
+        }
+
+        playHint{
+          hintType:t="custom"
+          name:t=""
+          action:t="hideCur"
+          shouldFadeOut:b=no
+          time:r=-1
+          priority:i=0
+          isOverFade:b=no
+          target_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          shouldBlink:b=no
+        }
+
+        triggerDisable{
+          target:t="race_start_timer"
+        }
+      }
+    }
+
+    race_shooting_enabled{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        timeExpires{
+          time:r=10
+        }
+      }
+
+      conditions{
+      }
+
+      actions{
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="players_squad"
+          cannotShoot:b=no
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    air_defence_attacks{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=5
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          check_objects:t="any"
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object:t="players_squad"
+          target:t="death_trap_area"
+        }
+      }
+
+      actions{
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="air_defence_squad"
+          stealthRadius:r=0
+          attack_type:t="fire_at_will"
+        }
+
+        unitAttackTarget{
+          playerAttracted:b=no
+          object:t="air_defence_squad"
+          attack_type:t="fire_zone"
+          fireRandom:b=yes
+          fireZone:t="death_trap_area"
+          effShootingRateInZone:r=1
+          accuracyInZone:r=1.5
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    air_defence_sleeps{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=5
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="notNear3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          check_objects:t="all"
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object:t="players_squad"
+          target:t="death_trap_area"
+          object_var_value:i=0
+        }
+      }
+
+      actions{
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="air_defence_squad"
+          stealthRadius:r=0
+          attack_type:t="hold_fire"
+          accuracy:r=1
+          effShootingRate:r=1
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    buoys{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=1
+        }
+      }
+
+      conditions{
+      }
+
+      actions{
+        unitSetStealth{
+          set:b=yes
+          radius:r=0
+          target:t="buoys_squad"
+          target:t="baloons_squad"
+        }
+      }
+
+      else_actions{
+      }
+    }
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  phiphi_race_mission_objective{
+    is_enabled:b=no
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=50
+      scoreConst:i=100
+      scoreTime:i=400
+      team:t="Both"
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+}
+
+variables{
+  time_var:i=0
+  start_timer_int:i=20
+  start_hint_id_str:t="hints/ffa_race_starts_in_"
+}
+
+dialogs{
+}
+
+airfields{
+}
+
+effects{
+}
+
+units{
+  armada{
+    name:t="t1_player01"
+    tm:m=[[-0.870901, 0, 0.49146] [0, 1, 0] [-0.49146, 0, -0.870901] [-9528.77, 1071.2, -1257.98]]
+    unit_class:t="p-63a-10"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=0
+      count:i=1
+      uniqueName:t=""
+      player:b=yes
+      fuel:r=20
+      skin:t="usa"
+      speed:r=410
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player02"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6339.9, 6069.5, 3656.2]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player03"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6369.97, 6069.5, 3560.83]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player04"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6400.04, 6069.5, 3465.46]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player05"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6430.11, 6069.5, 3370.08]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player06"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6460.18, 6069.5, 3274.71]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player07"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6490.26, 6069.5, 3179.34]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player08"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6418.35, 6069.5, 3193.9]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player09"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6340.4, 6069.5, 3687.85]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player10"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6344.3, 6069.5, 3738.75]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player11"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6345.55, 6069.5, 3784.9]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player12"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6358.3, 6069.5, 3851.1]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player13"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6357.4, 6069.5, 3926]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player14"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6357.4, 6069.5, 3978.5]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player15"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6356.7, 6069.5, 4035.75]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player16"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6357.3, 6069.5, 4106.15]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t1_player17"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6368.5, 6069.5, 4186.85]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player01"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6206.55, 6069.5, 4009.6]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player02"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6209.5, 6069.5, 4029]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player03"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6209.25, 6069.5, 4095.6]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player04"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6210.3, 6069.5, 4123.9]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player05"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6221.35, 6069.5, 4175.55]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player06"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6229, 6069.5, 4209.75]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player07"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6241.35, 6069.5, 4258.55]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player08"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6257.15, 6069.5, 4329.35]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player09"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6269.15, 6069.5, 4402.1]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player10"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6279.7, 6069.5, 4465.35]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player11"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6293.55, 6069.5, 4516.2]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player12"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6303.8, 6069.5, 4565.75]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player13"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6315.75, 6069.5, 4609.15]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player14"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6330.25, 6069.5, 4662.6]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player15"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6345, 6069.5, 4717.05]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="t2_player16"
+    tm:m=[[-0.953717, 0, 0.300706] [0, 1, 0] [-0.300706, 0, -0.953717] [-6357.35, 6069.5, 4784.3]]
+    unit_class:t="p-26a_33"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=1
+      uniqueName:t=""
+      player:b=no
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="players_squad"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-1961.68, 1064.2, 9153.15]]
+
+    props{
+      object_marking:i=0
+      squad_members:t="t1_player01"
+      squad_members:t="t1_player02"
+      squad_members:t="t1_player03"
+      squad_members:t="t1_player04"
+      squad_members:t="t1_player05"
+      squad_members:t="t1_player06"
+      squad_members:t="t1_player07"
+      squad_members:t="t1_player08"
+      squad_members:t="t1_player09"
+      squad_members:t="t1_player10"
+      squad_members:t="t1_player11"
+      squad_members:t="t1_player12"
+      squad_members:t="t1_player13"
+      squad_members:t="t1_player14"
+      squad_members:t="t1_player15"
+      squad_members:t="t1_player16"
+      squad_members:t="t1_player17"
+      squad_members:t="t2_player01"
+      squad_members:t="t2_player02"
+      squad_members:t="t2_player03"
+      squad_members:t="t2_player04"
+      squad_members:t="t2_player05"
+      squad_members:t="t2_player06"
+      squad_members:t="t2_player07"
+      squad_members:t="t2_player08"
+      squad_members:t="t2_player09"
+      squad_members:t="t2_player10"
+      squad_members:t="t2_player11"
+      squad_members:t="t2_player12"
+      squad_members:t="t2_player13"
+      squad_members:t="t2_player14"
+      squad_members:t="t2_player15"
+      squad_members:t="t2_player16"
+    }
+  }
+
+  area_squad{
+    name:t="armada_01"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-9770.48, 1133.84, -1364.23]]
+
+    props{
+      squad_members:t="spawn01"
+      squad_members:t="spawn02"
+      squad_members:t="spawn03"
+      squad_members:t="spawn04"
+      squad_members:t="spawn05"
+      squad_members:t="spawn06"
+      squad_members:t="spawn07"
+      squad_members:t="spawn08"
+      squad_members:t="spawn10"
+      squad_members:t="spawn11"
+      squad_members:t="spawn12"
+      squad_members:t="spawn13"
+      squad_members:t="spawn14"
+      squad_members:t="spawn15"
+      squad_members:t="spawn16"
+      squad_members:t="spawn09"
+      squad_members:t="spawn18"
+      squad_members:t="spawn19"
+      squad_members:t="spawn20"
+      squad_members:t="spawn21"
+      squad_members:t="spawn22"
+      squad_members:t="spawn23"
+      squad_members:t="spawn24"
+      squad_members:t="spawn17"
+      squad_members:t="spawn26"
+      squad_members:t="spawn27"
+      squad_members:t="spawn28"
+      squad_members:t="spawn29"
+      squad_members:t="spawn30"
+      squad_members:t="spawn31"
+      squad_members:t="spawn32"
+      squad_members:t="spawn25"
+    }
+  }
+
+  air_defence{
+    name:t="evil_air_defence03"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-6918.5, 117.596, 8933.3]]
+    unit_class:t="germ_88mm_flak36"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=4
+      formation_type:t="rows"
+      formation_div:i=2
+      formation_step:p2=3, 3
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="air_defence_squad"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-8999.69, 1478.53, -430.352]]
+
+    props{
+      object_marking:i=0
+      squad_members:t="evil_air_defence01"
+      squad_members:t="evil_air_defence02"
+      squad_members:t="evil_air_defence03"
+      squad_members:t="evil_air_defence04"
+      squad_members:t="evil_air_defence05"
+      squad_members:t="evil_air_defence06"
+      squad_members:t="evil_air_defence07"
+      squad_members:t="evil_air_defence08"
+      squad_members:t="evil_air_defence09"
+    }
+  }
+
+  structures{
+    name:t="structures_01"
+    tm:m=[[-3.98478, 0, 0.348623] [0, 2, 0] [-0.348623, 0, -3.98478] [-11433.1, 7.92108, 2035.34]]
+    unit_class:t="airshow_buoy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_36"
+    tm:m=[[-2.33807, 0, 3.13531] [0, 2, 0] [-3.13531, 0, -2.33807] [-7644.94, 19.9449, 4451.56]]
+    unit_class:t="airshow_buoy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_38"
+    tm:m=[[-3.26989, 0, 2.14583] [0, 2, 0] [-2.14583, 0, -3.26989] [-8683.81, -124.5, 2980.51]]
+    unit_class:t="airshow_buoy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_50"
+    tm:m=[[-3.90909, 0, 0.125774] [0, 2, 0] [-0.125774, 0, -3.90909] [-11792.7, -5.91663, 2028.52]]
+    unit_class:t="airshow_buoy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_66"
+    tm:m=[[-3.90739, 0, 0.1706] [0, 2, 0] [-0.1706, 0, -3.90739] [-12150, -17.0552, 2034.04]]
+    unit_class:t="airshow_buoy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="buoys_squad"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-2690.47, 1373.5, 3431.33]]
+
+    props{
+      object_marking:i=0
+      squad_members:t="structures_01"
+      squad_members:t="structures_02"
+      squad_members:t="structures_03"
+      squad_members:t="structures_04"
+      squad_members:t="structures_05"
+      squad_members:t="structures_06"
+      squad_members:t="structures_07"
+      squad_members:t="structures_08"
+      squad_members:t="structures_09"
+      squad_members:t="structures_10"
+      squad_members:t="structures_11"
+      squad_members:t="structures_12"
+      squad_members:t="structures_13"
+      squad_members:t="structures_14"
+      squad_members:t="structures_15"
+      squad_members:t="structures_16"
+      squad_members:t="structures_17"
+      squad_members:t="structures_18"
+      squad_members:t="structures_19"
+      squad_members:t="structures_20"
+      squad_members:t="structures_21"
+      squad_members:t="structures_22"
+      squad_members:t="structures_23"
+      squad_members:t="structures_24"
+      squad_members:t="structures_25"
+      squad_members:t="structures_26"
+      squad_members:t="structures_27"
+      squad_members:t="structures_28"
+      squad_members:t="structures_29"
+      squad_members:t="structures_30"
+      squad_members:t="structures_31"
+      squad_members:t="structures_32"
+      squad_members:t="structures_33"
+      squad_members:t="structures_34"
+      squad_members:t="structures_35"
+      squad_members:t="structures_36"
+      squad_members:t="structures_37"
+      squad_members:t="structures_38"
+      squad_members:t="structures_39"
+      squad_members:t="structures_40"
+      squad_members:t="structures_41"
+      squad_members:t="structures_42"
+      squad_members:t="structures_43"
+      squad_members:t="structures_44"
+      squad_members:t="structures_45"
+      squad_members:t="structures_46"
+      squad_members:t="structures_47"
+      squad_members:t="structures_48"
+      squad_members:t="structures_49"
+      squad_members:t="structures_50"
+      squad_members:t="structures_51"
+      squad_members:t="structures_52"
+      squad_members:t="structures_53"
+      squad_members:t="structures_54"
+      squad_members:t="structures_55"
+      squad_members:t="structures_56"
+      squad_members:t="structures_58"
+      squad_members:t="structures_59"
+      squad_members:t="structures_60"
+      squad_members:t="structures_61"
+      squad_members:t="structures_62"
+      squad_members:t="structures_63"
+      squad_members:t="structures_64"
+      squad_members:t="structures_65"
+      squad_members:t="structures_66"
+    }
+  }
+
+  objectGroups{
+    name:t="structures_57"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-13724.6, -32.5688, 3307.99]]
+    unit_class:t="notreeobjectgroup"
+    objLayer:i=1
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="structures_67"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-13498.9, -39.4829, 3130.01]]
+    unit_class:t="notreeobjectgroup"
+    objLayer:i=1
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="structures_68"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-13568.1, -42.1743, 3091.39]]
+    unit_class:t="notreeobjectgroup"
+    objLayer:i=1
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="structures_69"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-13518.7, -38.6743, 3140.74]]
+    unit_class:t="notreeobjectgroup"
+    objLayer:i=1
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="structures_70"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-13684.8, -34.5679, 3258.79]]
+    unit_class:t="notreeobjectgroup"
+    objLayer:i=1
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  structures{
+    name:t="structures_71"
+    tm:m=[[0.999048, 0, 0.0436196] [0, 1, 0] [-0.0436196, 0, 0.999048] [-9786.16, 88.099, 2230.15]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_72"
+    tm:m=[[0.999048, 0, -0.0436191] [0, 1, 0] [0.0436191, 0, 0.999048] [-9730.15, 81.2632, 2228.81]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_73"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-10246.2, -44.162, 2963.14]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_74"
+    tm:m=[[0.887011, 0, 0.461749] [0, 1, 0] [-0.461749, 0, 0.887011] [-9760.08, 111.904, 1244.59]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_75"
+    tm:m=[[0.766044, 0, -0.642787] [0, 1, 0] [0.642787, 0, 0.766044] [-10427.2, 92.7387, 1896.84]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_76"
+    tm:m=[[0.996194, 0, 0.0871557] [0, 1, 0] [-0.0871557, 0, 0.996194] [-10370.6, 93.0656, 1890.93]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_77"
+    tm:m=[[0.793353, 0, -0.608761] [0, 1, 0] [0.608761, 0, 0.793353] [-9811.32, 113.184, 1267.43]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_78"
+    tm:m=[[0.258819, 0, -0.965926] [0, 1, 0] [0.965926, 0, 0.258819] [-9848.51, 115.323, 1308.49]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="baloons_squad"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-13357.4, 213.041, 5060.44]]
+
+    props{
+      object_marking:i=0
+      squad_members:t="structures_57"
+      squad_members:t="structures_67"
+      squad_members:t="structures_68"
+      squad_members:t="structures_69"
+      squad_members:t="structures_70"
+      squad_members:t="structures_71"
+      squad_members:t="structures_72"
+      squad_members:t="structures_73"
+      squad_members:t="structures_74"
+      squad_members:t="structures_75"
+      squad_members:t="structures_76"
+      squad_members:t="structures_77"
+      squad_members:t="structures_78"
+      squad_members:t="structures_79"
+      squad_members:t="structures_80"
+      squad_members:t="structures_81"
+      squad_members:t="structures_82"
+      squad_members:t="structures_83"
+      squad_members:t="structures_84"
+      squad_members:t="structures_85"
+      squad_members:t="structures_86"
+      squad_members:t="structures_87"
+      squad_members:t="structures_88"
+      squad_members:t="structures_89"
+      squad_members:t="structures_90"
+      squad_members:t="structures_91"
+      squad_members:t="structures_92"
+      squad_members:t="structures_93"
+      squad_members:t="structures_94"
+      squad_members:t="structures_95"
+      squad_members:t="structures_96"
+      squad_members:t="structures_97"
+      squad_members:t="structures_98"
+    }
+  }
+
+  structures{
+    name:t="structures_79"
+    tm:m=[[0.0371134, 0, 0.999311] [0, 1, 0] [-0.999311, 0, 0.0371134] [-9074.67, 75.576, 4563.08]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_80"
+    tm:m=[[-0.613914, 0, 0.789373] [0, 1, 0] [-0.789373, 0, -0.613914] [-9038.74, 77.0091, 4494.25]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_81"
+    tm:m=[[-0.00299481, 0, 0.999996] [0, 1, 0] [-0.999996, 0, -0.00299481] [-8913.17, 93.8464, 6681.46]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_82"
+    tm:m=[[0.991445, 0, -0.130526] [0, 1, 0] [0.130526, 0, 0.991445] [-8640.07, 128.671, 1039.83]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_83"
+    tm:m=[[-0.999996, 0, -0.00299504] [0, 1, 0] [0.00299504, 0, -0.999996] [-9008.11, 96.9773, 6805.13]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_84"
+    tm:m=[[-0.608761, 0, -0.793353] [0, 1, 0] [0.793353, 0, -0.608761] [-9711.59, 83.5732, 3966.14]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_85"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-9803.97, 85.9977, 3924.41]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_87"
+    tm:m=[[-0.766045, 0, 0.642787] [0, 1, 0] [-0.642787, 0, -0.766045] [-8939.31, 97.2541, 6765.89]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_88"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-8960.87, 72.1624, 4470.28]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_89"
+    tm:m=[[-0.0871556, 0, -0.996194] [0, 1, 0] [0.996194, 0, -0.0871556] [-10459.5, 118.771, 6589.21]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_90"
+    tm:m=[[-0.819152, 0, -0.573576] [0, 1, 0] [0.573576, 0, -0.819152] [-10420.4, 120.595, 6660.91]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_91"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-10340.3, 122.937, 6667.32]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_92"
+    tm:m=[[0.130526, 0, 0.991445] [0, 1, 0] [-0.991445, 0, 0.130526] [-8443.78, 127.149, 1154.29]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_93"
+    tm:m=[[0.173649, 0, -0.984808] [0, 1, 0] [0.984808, 0, 0.173649] [-9661.88, 81.6796, 2156.91]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_94"
+    tm:m=[[0.999048, 0, 0.0436198] [0, 1, 0] [-0.0436198, 0, 0.999048] [-8553.83, 125.741, 1041.76]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_95"
+    tm:m=[[0.130526, 0, -0.991445] [0, 1, 0] [0.991445, 0, 0.130526] [-9707.3, 78.1203, 4022.27]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_96"
+    tm:m=[[0.683114, 0, 0.730312] [0, 1, 0] [-0.730312, 0, 0.683114] [-8469.29, 126.547, 1085.33]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_97"
+    tm:m=[[0.67559, 0, -0.737277] [0, 1, 0] [0.737277, 0, 0.67559] [-9684.85, 79.1194, 2203.36]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_98"
+    tm:m=[[-0.906308, 0, -0.422618] [0, 1, 0] [0.422618, 0, -0.906308] [-9753.93, 88.0126, 3929.38]]
+    unit_class:t="barrage_balloon_unit"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  area_squad{
+    name:t="respawn_v2"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-14807.4, -2.48096, 2852.14]]
+
+    props{
+      squad_members:t="spawn18"
+      squad_members:t="spawn19"
+      squad_members:t="spawn20"
+      squad_members:t="spawn21"
+      squad_members:t="spawn22"
+      squad_members:t="spawn23"
+      squad_members:t="spawn24"
+      squad_members:t="spawn17"
+      squad_members:t="spawn26"
+      squad_members:t="spawn27"
+      squad_members:t="spawn28"
+      squad_members:t="spawn29"
+      squad_members:t="spawn30"
+      squad_members:t="spawn31"
+      squad_members:t="spawn32"
+      squad_members:t="spawn25"
+    }
+  }
+
+  area_squad{
+    name:t="respawn_v1"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-15466.4, -2.48096, 2823.07]]
+
+    props{
+      squad_members:t="spawn01"
+      squad_members:t="spawn02"
+      squad_members:t="spawn03"
+      squad_members:t="spawn04"
+      squad_members:t="spawn05"
+      squad_members:t="spawn06"
+      squad_members:t="spawn07"
+      squad_members:t="spawn08"
+      squad_members:t="spawn10"
+      squad_members:t="spawn11"
+      squad_members:t="spawn12"
+      squad_members:t="spawn13"
+      squad_members:t="spawn14"
+      squad_members:t="spawn15"
+      squad_members:t="spawn16"
+      squad_members:t="spawn09"
+    }
+  }
+
+  armada{
+    name:t="armada_03"
+    tm:m=[[-0.999048, 0, 0.0436192] [0, 1, 0] [-0.0436192, 0, -0.999048] [-2248.25, 1823.62, 3922.41]]
+    unit_class:t="a-20g"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3
+        col_distances:r=3
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="armada_04"
+    tm:m=[[-0.0871557, 0, -0.996194] [0, 1, 0] [0.996194, 0, -0.0871557] [-1613.82, 1426.93, 5765.24]]
+    unit_class:t="tu_4"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3
+        col_distances:r=3
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_01"
+    tm:m=[[7.54979e-08, 0, -1] [0, 1, 0] [1, 0, 7.54979e-08] [-8984.25, 18.4456, 5008.73]]
+    unit_class:t="germ_pzkpfw_e_100"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will_air"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_02"
+    tm:m=[[-0.766044, 0, 0.642787] [0, 1, 0] [-0.642787, 0, -0.766044] [-9948.32, 19.1666, 4224.52]]
+    unit_class:t="germ_sturmpanzer_IV_brummbar"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="kill_player"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_03"
+    tm:m=[[-0.766044, 0, 0.642787] [0, 1, 0] [-0.642787, 0, -0.766044] [-9954.31, 18.8034, 4216.96]]
+    unit_class:t="germ_sturmpanzer_IV_brummbar"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="kill_player"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_04"
+    tm:m=[[-0.766044, 0, 0.642787] [0, 1, 0] [-0.642787, 0, -0.766044] [-9963.44, 18.6012, 4205.84]]
+    unit_class:t="germ_sturmpanzer_IV_brummbar"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="kill_player"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_05"
+    tm:m=[[-0.819152, 0, 0.573576] [0, 1, 0] [-0.573576, 0, -0.819152] [-9970.06, 18.7529, 4198.75]]
+    unit_class:t="germ_sturmpanzer_IV_brummbar"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="kill_player"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_06"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-10403, 47.4163, 6136.27]]
+    unit_class:t="germ_flarakrad"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_07"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-10413.7, 47.698, 6136.38]]
+    unit_class:t="germ_flarakrad"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_08"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-10426.2, 47.6348, 6136.5]]
+    unit_class:t="germ_flarakrad"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_09"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-10437.3, 47.6445, 6136.75]]
+    unit_class:t="germ_flarakrad"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_10"
+    tm:m=[[7.54979e-08, 0, 1] [0, 1, 0] [-1, 0, 7.54979e-08] [-10408.1, 47.2627, 6126.67]]
+    unit_class:t="germ_flakpz_I_Gepard"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_11"
+    tm:m=[[7.54979e-08, 0, 1] [0, 1, 0] [-1, 0, 7.54979e-08] [-10431.5, 47.3309, 6127.06]]
+    unit_class:t="germ_flakpz_I_Gepard"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="armada_02"
+    tm:m=[[-0.819152, 0, -0.573576] [0, 1, 0] [0.573576, 0, -0.819152] [-8938.79, 40.9701, 6591.9]]
+    unit_class:t="uk_fv4005"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="armada_05"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-13316.1, 32.4411, 2034.27]]
+    unit_class:t="po-2_nw"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3
+        col_distances:r=3
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+}
+
+areas{
+  spawn01{
+    type:t="Sphere"
+    tm:m=[[19.6047, 0, 3.9572] [0, 20, 0] [-3.9572, 0, 19.6047] [-12901.7, 56.5492, 1902.33]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn02{
+    type:t="Sphere"
+    tm:m=[[19.81, 0, 2.75129] [0, 20, 0] [-2.75129, 0, 19.81] [-12908.2, 56.5492, 1941.39]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn03{
+    type:t="Sphere"
+    tm:m=[[19.949, 0, 1.42895] [0, 20, 0] [-1.42895, 0, 19.949] [-12914.4, 56.5492, 1978.34]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn04{
+    type:t="Sphere"
+    tm:m=[[19.9575, 0, 1.30169] [0, 20, 0] [-1.30169, 0, 19.9575] [-12918.4, 56.5492, 2013.84]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn05{
+    type:t="Sphere"
+    tm:m=[[19.9992, 0, -0.194497] [0, 20, 0] [0.194497, 0, 19.9992] [-12921.8, 56.5492, 2050.08]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn06{
+    type:t="Sphere"
+    tm:m=[[19.9839, 0, -0.80495] [0, 20, 0] [0.80495, 0, 19.9839] [-12924.8, 56.5492, 2089.55]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn07{
+    type:t="Sphere"
+    tm:m=[[19.697, 0, -3.46846] [0, 20, 0] [3.46846, 0, 19.697] [-12923, 56.5492, 2130.51]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn08{
+    type:t="Sphere"
+    tm:m=[[19.6719, 0, -3.60774] [0, 20, 0] [3.60774, 0, 19.6719] [-12917.4, 56.5492, 2168.52]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn10{
+    type:t="Sphere"
+    tm:m=[[19.6464, 0, 3.74481] [0, 20, 0] [-3.74481, 0, 19.6464] [-12955.5, 80.8891, 1928.84]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn11{
+    type:t="Sphere"
+    tm:m=[[19.8385, 0, 2.53673] [0, 20, 0] [-2.53673, 0, 19.8385] [-12959.9, 80.8989, 1962.51]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn12{
+    type:t="Sphere"
+    tm:m=[[19.9633, 0, 1.21294] [0, 20, 0] [-1.21294, 0, 19.9633] [-12964.5, 80.8989, 1998.62]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn13{
+    type:t="Sphere"
+    tm:m=[[19.9705, 0, 1.08559] [0, 20, 0] [-1.08559, 0, 19.9705] [-12969.1, 80.8989, 2034.62]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn14{
+    type:t="Sphere"
+    tm:m=[[19.996, 0, -0.410963] [0, 20, 0] [0.410963, 0, 19.996] [-12971.9, 80.8989, 2069.56]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn15{
+    type:t="Sphere"
+    tm:m=[[19.974, 0, -1.02122] [0, 20, 0] [1.02122, 0, 19.974] [-12974.7, 80.8989, 2106.14]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn16{
+    type:t="Sphere"
+    tm:m=[[19.6583, 0, -3.68152] [0, 20, 0] [3.68152, 0, 19.6583] [-12973.4, 80.8989, 2145.46]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn09{
+    type:t="Sphere"
+    tm:m=[[19.6318, 0, -3.82052] [0, 20, 0] [3.82052, 0, 19.6318] [-12967.9, 80.8989, 2180.8]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn18{
+    type:t="Sphere"
+    tm:m=[[19.5517, 0, 4.21152] [0, 20, 0] [-4.21152, 0, 19.5517] [-13041.9, 77.0641, 1882.51]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn19{
+    type:t="Sphere"
+    tm:m=[[19.7725, 0, 3.00832] [0, 20, 0] [-3.00832, 0, 19.7725] [-13048.1, 77.0541, 1914.73]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn20{
+    type:t="Sphere"
+    tm:m=[[19.9286, 0, 1.68787] [0, 20, 0] [-1.68787, 0, 19.9286] [-13054.3, 77.0541, 1947.08]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn21{
+    type:t="Sphere"
+    tm:m=[[19.939, 0, 1.56081] [0, 20, 0] [-1.56081, 0, 19.939] [-13060.2, 77.0541, 1982.44]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn22{
+    type:t="Sphere"
+    tm:m=[[19.9999, 0, 0.0652603] [0, 20, 0] [-0.0652603, 0, 19.9999] [-13063.5, 77.0541, 2016.31]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn23{
+    type:t="Sphere"
+    tm:m=[[19.9927, 0, -0.545339] [0, 20, 0] [0.545339, 0, 19.9927] [-13067, 77.0541, 2051.81]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn24{
+    type:t="Sphere"
+    tm:m=[[19.7406, 0, -3.21243] [0, 20, 0] [3.21243, 0, 19.7406] [-13067.2, 77.0541, 2088.29]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn17{
+    type:t="Sphere"
+    tm:m=[[19.717, 0, -3.352] [0, 20, 0] [3.352, 0, 19.717] [-13066, 77.0541, 2124.65]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn26{
+    type:t="Sphere"
+    tm:m=[[19.902, 0, -1.97824] [0, 20, 0] [1.97824, 0, 19.902] [-13100.3, 95.0041, 2147.72]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn27{
+    type:t="Sphere"
+    tm:m=[[19.7741, 0, 3.00029] [0, 20, 0] [-3.00029, 0, 19.7741] [-13093.8, 95.0251, 1905.42]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn28{
+    type:t="Sphere"
+    tm:m=[[19.9201, 0, 1.78581] [0, 20, 0] [-1.78581, 0, 19.9201] [-13097, 95.0041, 1934.95]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn29{
+    type:t="Sphere"
+    tm:m=[[19.9947, 0, 0.458329] [0, 20, 0] [-0.458329, 0, 19.9947] [-13099.9, 95.0051, 1965.78]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn30{
+    type:t="Sphere"
+    tm:m=[[19.9973, 0, 0.330823] [0, 20, 0] [-0.330823, 0, 19.9973] [-13102.9, 95.0041, 2002.01]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn31{
+    type:t="Sphere"
+    tm:m=[[19.966, 0, -1.16566] [0, 20, 0] [1.16566, 0, 19.966] [-13106.2, 95.0041, 2038.47]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn32{
+    type:t="Sphere"
+    tm:m=[[19.9211, 0, -1.77464] [0, 20, 0] [1.77464, 0, 19.9211] [-13107.2, 95.0041, 2074.4]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  spawn25{
+    type:t="Sphere"
+    tm:m=[[19.9153, 0, -1.83733] [0, 20, 0] [1.83733, 0, 19.9153] [-13106.2, 95.0051, 2109.33]]
+    objLayer:i=0
+
+    props{
+      forceReplication:b=yes
+    }
+  }
+
+  area_01.02{
+    type:t="Sphere"
+    tm:m=[[-10.4587, 0, -119.544] [0, 120, 0] [119.544, 0, -10.4587] [-11778.2, 49.4729, 2031.65]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_02{
+    type:t="Sphere"
+    tm:m=[[45.922, 0, -110.866] [0, 120, 0] [110.866, 0, 45.922] [-11315.6, 30.1529, 2028.03]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_03{
+    type:t="Sphere"
+    tm:m=[[27.705, 0, -53.2206] [0, 60, 0] [53.2206, 0, 27.705] [-11208.1, 48.5874, 2266.19]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_04{
+    type:t="Sphere"
+    tm:m=[[-44.2366, 0, 40.5354] [0, 60, 0] [-40.5354, 0, -44.2366] [-11184.6, 44.1288, 2429.79]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_05{
+    type:t="Sphere"
+    tm:m=[[-30, 0, -51.9615] [0, 60, 0] [51.9615, 0, -30] [-11052.2, 36.7822, 2495.58]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_06{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-10903.7, 49.8755, 2476.11]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_07{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10736.7, 40.6488, 2241.83]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_08.01{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10480.1, 19.5258, 2192.61]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_09{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-9994.46, 23.348, 2054.3]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_10{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-9858.61, 61.0158, 2175.35]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_11{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-9702.07, 88.2866, 2061.91]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_12.01{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-9754.32, 81.8455, 1819.8]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_13{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-9776.1, 72.0512, 1387.85]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_14{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-9606.44, 30.9064, 1324.02]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_15{
+    type:t="Sphere"
+    tm:m=[[-117.155, 0, -25.9728] [0, 120, 0] [25.9728, 0, -117.155] [-9334.19, 65.3621, 1406.98]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_16{
+    type:t="Sphere"
+    tm:m=[[-20.982, 0, 118.152] [0, 120, 0] [-118.152, 0, -20.982] [-9106.55, 23.58, 1392.73]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_17{
+    type:t="Sphere"
+    tm:m=[[-87.866, 0, 81.7283] [0, 120, 0] [-81.7283, 0, -87.866] [-8905.5, 104.317, 1258.79]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_18{
+    type:t="Sphere"
+    tm:m=[[-117.862, 0, -22.5539] [0, 120, 0] [22.5539, 0, -117.862] [-8749.47, 71.9551, 1121.18]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_21{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-8512.14, 141.25, 2178.25]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_22.01{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8427.31, 97.4908, 2333.09]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_23{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8243.71, 38.2813, 2507.85]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_24{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8088.2, 34.1509, 2653.96]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_25.01{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7907.89, 139.758, 2845.78]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_26.01{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7965.15, 43.5128, 3551.69]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_27{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7714.93, 74.244, 3852.89]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_28{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7603.62, 78.6234, 4002.39]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_29{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7538.71, 33.9417, 4204.73]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_30{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7588.71, 35.2684, 4368.22]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_31{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7712.97, 26.9084, 4521.8]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_32{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7904.16, 24.3911, 4663.24]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_33{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8139.63, 8.3067, 4636.15]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_34{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8305.52, 16.3777, 4522.04]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_35{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8518.47, 11.4209, 4627.98]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_36{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8695, 15.1241, 4502.44]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_37{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8853.18, 13.934, 4514.4]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_38{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8966.16, 28.9044, 4596.51]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_39{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-8985.16, 50.274, 4702.89]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_40{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-8986.72, 52.2935, 4901.93]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_41{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-8985.07, 56.5637, 5098.66]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_42{
+    type:t="Sphere"
+    tm:m=[[-53.6063, 0, 26.9512] [0, 60, 0] [-26.9512, 0, -53.6063] [-8983.99, 54.4122, 5312.99]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_43{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-8988.92, 53.699, 5550.97]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_44{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-8987.37, 62.0346, 5756.37]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_45{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-8986.08, 66.8974, 5996.12]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_46{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-8986.22, 72.0606, 6269.28]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_47{
+    type:t="Sphere"
+    tm:m=[[-58.0439, 0, 15.1958] [0, 60, 0] [-15.1958, 0, -58.0439] [-8993.56, 72.2926, 6476.72]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_48{
+    type:t="Sphere"
+    tm:m=[[-119.229, 0, 13.5732] [0, 120, 0] [-13.5732, 0, -119.229] [-9094.78, 40.1367, 6618.36]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_49{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-9275.33, 36.4395, 6554.38]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_50{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-9458.34, 71.8954, 6645.81]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_51{
+    type:t="Sphere"
+    tm:m=[[-56.4809, 0, 20.2461] [0, 60, 0] [-20.2461, 0, -56.4809] [-9710.41, 73.572, 6644.74]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_53{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-10164.8, 80.3687, 6645.23]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_54{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-10313.3, 93.2339, 6605.26]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_55.01{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10428.3, 49.0492, 6460.87]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_56{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10422.8, 34.5378, 6061.94]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_57{
+    type:t="Sphere"
+    tm:m=[[-114.981, 0, 34.342] [0, 120, 0] [-34.342, 0, -114.981] [-10424.4, 27.7628, 5882.18]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_58{
+    type:t="Sphere"
+    tm:m=[[-101.922, 0, 63.3392] [0, 120, 0] [-63.3392, 0, -101.922] [-10424.3, 18.6428, 5675.14]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_59{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10415.8, 21.5089, 5445.5]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_60{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10421.6, 16.1754, 5225.5]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_61{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10421.1, 16.4872, 4964.25]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_62{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10416.2, 8.15292, 4764.38]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_63{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10430.5, 13.2294, 4553.16]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_64{
+    type:t="Sphere"
+    tm:m=[[-114.755, 0, 35.0893] [0, 120, 0] [-35.0893, 0, -114.755] [-10261, 24.3686, 4422.37]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_65{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-10058.8, 53.9453, 4296.09]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_66{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-9918.9, 52.033, 4178.54]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_67{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-9766.19, 68.4091, 4003.84]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_68{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-10050.3, 58.0719, 3953.49]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_69{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-10209.4, 72.9576, 3952.7]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_74{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10552.4, 64.2107, 3947.57]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_75{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10732.4, 63.5453, 3957.39]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_76{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10866.9, 127.094, 3962.75]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_77{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-11070.2, 89.2994, 3954.89]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_78{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-11313.9, 47.5193, 3858.04]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_79{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-11297.6, 41.4001, 3688.7]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_80{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-11094.8, 45.3269, 3563.27]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_81{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10865.7, 51.6166, 3571.71]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_82{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10610.8, 47.6363, 3569.78]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_83{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10408, 58.2769, 3567.86]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_84{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10198.5, 51.0346, 3568.46]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_85{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10077, 123.715, 3500.64]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_86{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10088.1, 132.859, 3357.46]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_87{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10220.3, 55.5931, 3312.92]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_88{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10404.7, 54.6397, 3307.53]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_89{
+    type:t="Sphere"
+    tm:m=[[24.6447, 0, 54.705] [0, 60, 0] [-54.705, 0, 24.6447] [-10559.6, 65.114, 3313.43]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_90{
+    type:t="Sphere"
+    tm:m=[[32.6241, 0, 50.3554] [0, 60, 0] [-50.3554, 0, 32.6241] [-10866.1, 53.8336, 3290.04]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_92{
+    type:t="Sphere"
+    tm:m=[[29.6495, 0, 52.1623] [0, 60, 0] [-52.1623, 0, 29.6495] [-11022.4, 95.6597, 3253.65]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_93{
+    type:t="Sphere"
+    tm:m=[[-59.5344, 0, 7.46064] [0, 60, 0] [-7.46064, 0, -59.5344] [-11209.6, 43.7753, 3054.51]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_94{
+    type:t="Sphere"
+    tm:m=[[-1.89007, 0, 59.9702] [0, 60, 0] [-59.9702, 0, -1.89007] [-11204.4, 45.3068, 2830.17]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_95{
+    type:t="Sphere"
+    tm:m=[[-10.8229, 0, 59.0158] [0, 60, 0] [-59.0158, 0, -10.8229] [-11213.1, 46.7713, 2496.17]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_96{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-11205.2, 41.246, 2267.3]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_97{
+    type:t="Sphere"
+    tm:m=[[25.9728, 0, 117.156] [0, 120, 0] [-117.156, 0, 25.9728] [-11314.3, 21.9361, 2029.32]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_98{
+    type:t="Sphere"
+    tm:m=[[-0.391336, 0, 119.999] [0, 120, 0] [-119.999, 0, -0.391336] [-11766.3, 32.4323, 2031.5]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_99{
+    type:t="Sphere"
+    tm:m=[[25.9728, 0, 117.156] [0, 120, 0] [-117.156, 0, 25.9728] [-12169.2, 61.7319, 2036.68]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_01.01{
+    type:t="Sphere"
+    tm:m=[[-10.4587, 0, -119.544] [0, 120, 0] [119.544, 0, -10.4587] [-12153.4, 57.7075, 2039.7]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_08.02{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-10347.3, 114.417, 1971.72]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_12.02{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-9791.42, 75.5655, 1629.76]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_20.03{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8504.82, 50.59, 1341.04]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_25.02{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7919.74, 166.986, 3077.13]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_26.02{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7846.59, 96.9003, 3683]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_25.03{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-7905.28, 91.7218, 3276.68]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_52.02{
+    type:t="Sphere"
+    tm:m=[[-59.9429, 0, 2.61715] [0, 60, 0] [-2.61715, 0, -59.9429] [-9955.05, 81.4461, 6642.06]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_55.02{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10412.9, 39.8632, 6252.78]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_08.03{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-10106.2, 28.0371, 1909.28]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_72{
+    type:t="Sphere"
+    tm:m=[[12.9863, 0, 58.5778] [0, 60, 0] [-58.5778, 0, 12.9863] [-10412.6, 53.5231, 3953.82]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_19{
+    type:t="Sphere"
+    tm:m=[[-29.3697, 0, -116.351] [0, 120, 0] [116.351, 0, -29.3697] [-8547.22, 80.2905, 1130.75]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_20.04{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8503.24, 68.6688, 1553.88]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_20.05{
+    type:t="Sphere"
+    tm:m=[[-119.886, 0, 5.23431] [0, 120, 0] [-5.23431, 0, -119.886] [-8517.68, 118.664, 1830.05]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  death_trap_area{
+    type:t="Cylinder"
+    tm:m=[[5160.95, 0, -4729.12] [0, 7000, 0] [4729.12, 0, 5160.95] [-8783.48, 728.857, 4490.57]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+}
+
+objLayers{
+}
+
+wayPoints{
+}
