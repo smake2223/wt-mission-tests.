@@ -1,0 +1,4519 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+  player{
+    army:i=1
+    wing:t="Atank_01"
+    wing:t="Atank_02"
+    wing:t="Atank_03"
+    wing:t="Atank_04"
+    wing:t="Atank_05"
+    wing:t="Atank_06"
+    wing:t="Atank_07"
+    wing:t="Atank_08"
+    wing:t="Atank_09"
+    wing:t="Atank_10"
+    wing:t="Atank_11"
+    wing:t="Atank_12"
+    wing:t="Atank_13"
+    wing:t="Atank_14"
+    wing:t="Atank_15"
+    wing:t="Atank_16"
+    wing:t="Atank_17"
+    wing:t="Atank_18"
+    wing:t="Atank_19"
+    wing:t="Atank_20"
+    wing:t="Atank_21"
+    wing:t="Atank_22"
+    wing:t="Atank_23"
+    wing:t="Atank_24"
+    wing:t="Atank_25"
+    wing:t="Atank_26"
+    wing:t="Atank_27"
+    wing:t="Atank_28"
+    wing:t="Atank_29"
+    wing:t="Atank_30"
+    wing:t="Atank_31"
+    wing:t="Atank_32"
+  }
+
+  player_teamB{
+    army:i=2
+    wing:t="Btank_01"
+    wing:t="Btank_02"
+    wing:t="Btank_03"
+    wing:t="Btank_04"
+    wing:t="Btank_05"
+    wing:t="Btank_06"
+    wing:t="Btank_07"
+    wing:t="Btank_08"
+    wing:t="Btank_09"
+    wing:t="Btank_10"
+    wing:t="Btank_11"
+    wing:t="Btank_12"
+    wing:t="Btank_13"
+    wing:t="Btank_14"
+    wing:t="Btank_15"
+    wing:t="Btank_16"
+    wing:t="Btank_17"
+    wing:t="Btank_19"
+    wing:t="Btank_18"
+    wing:t="Btank_20"
+    wing:t="Btank_21"
+    wing:t="Btank_22"
+    wing:t="Btank_23"
+    wing:t="Btank_24"
+    wing:t="Btank_25"
+    wing:t="Btank_26"
+    wing:t="Btank_27"
+    wing:t="Btank_28"
+    wing:t="Btank_29"
+    wing:t="Btank_30"
+    wing:t="Btank_31"
+    wing:t="Btank_32"
+  }
+
+  mission{
+    name:t="SumoTanks"
+    type:t="teamBattle"
+    level:t="levels/avn_mediterranean_port.bin"
+    missionDebriefing:t=""
+    missionBriefing:t=""
+    environment:t="Day"
+    weather:t="good"
+    locName:t="Tank Sumo - by wwwwEPwwww"
+    scoreLimit:i=10000
+    timeLimit:i=60
+    deathPenaltyMul:r=0.1
+    ctaCaptureZoneEqualPenaltyMul:r=0.1
+    useTankBots:b=no
+    campaign:t="UserMissions"
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
+
+    missionType{
+      _Dom:b=no
+      _Conq:b=no
+      _CnvA:b=no
+      _CnvB:b=no
+      _ArtDA:b=no
+      _ArtDB:b=no
+      _Bttl:b=no
+      _DBttlA:b=no
+      _DBttlB:b=no
+      _Bto:b=no
+      _Flc:b=no
+      _v1_race_straight:b=no
+      _v1_race_inverted:b=no
+      _v2_race_straight:b=no
+      _v2_race_inverted:b=no
+      _Conq1:b=no
+      _Conq2:b=no
+      _Conq3:b=no
+      _Conq4:b=no
+      _Conq5:b=no
+      _Conq6:b=no
+    }
+
+    tags{
+    }
+  }
+
+  atmosphere{
+    pressure:r=760
+    temperature:r=15
+  }
+
+  spectator_points{
+  }
+
+  cover_points{
+  }
+
+  aiParams{
+    aiEffectivenessViscosity:r=90
+    effectivenessDistances:p2=2500, 7000
+  }
+}
+
+imports{
+}
+
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  Spawns{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+      periodicEvent{
+        time:r=1
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+      missionMarkAsRespawnPoint{
+        loc_name:t="Spawn (Team A)"
+        spawnEffect:b=no
+        isStrictSpawn:b=no
+        resetStrictSpawnIndex:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        useExisting:b=no
+        isIndividual:b=no
+        onlyOnePlayerPerSpawnPoint:b=no
+        removeAreas:b=no
+        replaceAreas:b=no
+        canSpawnOnNeutral:b=no
+        showOnMap:b=yes
+        radius:r=-1
+        forceCreate:b=no
+        target:t="Aspawnarea_01"
+        team:t="A"
+
+        tags{
+          tank:b=yes
+        }
+      }
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="Spawn (Team B)"
+        spawnEffect:b=no
+        isStrictSpawn:b=no
+        resetStrictSpawnIndex:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        useExisting:b=no
+        isIndividual:b=no
+        onlyOnePlayerPerSpawnPoint:b=no
+        removeAreas:b=no
+        replaceAreas:b=no
+        canSpawnOnNeutral:b=no
+        showOnMap:b=yes
+        radius:r=-1
+        forceCreate:b=no
+        target:t="Bspawnarea_01"
+        team:t="B"
+
+        tags{
+          tank:b=yes
+        }
+      }
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="Air Spawn"
+        spawnEffect:b=no
+        isStrictSpawn:b=no
+        resetStrictSpawnIndex:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        useExisting:b=no
+        isIndividual:b=no
+        onlyOnePlayerPerSpawnPoint:b=no
+        removeAreas:b=no
+        replaceAreas:b=no
+        canSpawnOnNeutral:b=yes
+        showOnMap:b=yes
+        radius:r=-1
+        forceCreate:b=no
+        target:t="air_spawn_zone_01"
+        team:t="Both"
+
+        tags{
+          air:b=yes
+          helicopter:b=yes
+        }
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  missionSettings{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+      periodicEvent{
+        time:r=1
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+      unitPutToSleep{
+        target:t="players_squad"
+      }
+
+      unitSetProperties{
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        object:t="structure_squad_01"
+        army:i=0
+        targetableByAi:b=no
+        isImmortal:b=yes
+      }
+
+      unitSetStealth{
+        set:b=yes
+        radius:r=0
+        target:t="structure_squad_01"
+        team:t="Both"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  Teleports{
+    isCategory:b=yes
+    is_enabled:b=yes
+
+    "Tele A"{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.01
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="players_squad"
+          target:t="tele_s_01"
+          object_var_value:i=0
+        }
+      }
+
+      actions{
+        unitMoveTo{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          target:t="tele_e_01"
+          target_marking:i=0
+          waypointReachedDist:r=10
+          recalculatePathDist:r=-1
+          follow_target:b=no
+          teleportHeightType:t="target"
+          useUnitHeightForTele:b=no
+          shouldKeepFormation:b=no
+          teleportHeightValue:r=1000
+          horizontalDirectionForTeleport:b=yes
+          fastClimb:b=no
+          destTimeMode:b=no
+          object:t="players_squad"
+          move_type:t="teleport"
+          useForTriggerFiltered:b=yes
+          lookat:t="lookat_01"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    "Tele B"{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.01
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="players_squad"
+          target:t="tele_s_02"
+          object_var_value:i=0
+        }
+      }
+
+      actions{
+        unitMoveTo{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          target:t="tele_e_02"
+          target_marking:i=0
+          waypointReachedDist:r=10
+          recalculatePathDist:r=-1
+          follow_target:b=no
+          teleportHeightType:t="target"
+          useUnitHeightForTele:b=no
+          shouldKeepFormation:b=no
+          teleportHeightValue:r=1000
+          horizontalDirectionForTeleport:b=yes
+          fastClimb:b=no
+          destTimeMode:b=no
+          object:t="players_squad"
+          move_type:t="teleport"
+          useForTriggerFiltered:b=yes
+          lookat:t="lookat_01"
+        }
+      }
+
+      else_actions{
+      }
+    }
+  }
+
+  Shooting{
+    isCategory:b=yes
+    is_enabled:b=yes
+
+    General{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=5
+        }
+      }
+
+      conditions{
+      }
+
+      actions{
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="players_squad"
+          cannotShoot:b=yes
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    "B Base reached"{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.1
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isTeamA"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="players_squad"
+          target:t="B_home"
+        }
+
+        unitCheckTag{
+          target:t="players_squad"
+          useForTriggerFiltered:b=yes
+
+          tags{
+            tank:b=yes
+          }
+        }
+      }
+
+      actions{
+        playHint{
+          hintType:t="standard"
+          name:t="Team A has got to B's base!"
+          action:t="warning"
+          shouldFadeOut:b=no
+          isOverFade:b=no
+          time:r=20
+          priority:i=10
+          target_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          team:t="Both"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    "A Base reached"{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.1
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isTeamB"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="players_squad"
+          target:t="A_home"
+        }
+
+        unitCheckTag{
+          target:t="players_squad"
+          useForTriggerFiltered:b=yes
+
+          tags{
+            tank:b=yes
+          }
+        }
+      }
+
+      actions{
+        playHint{
+          hintType:t="standard"
+          name:t="Team B has got to A's base!"
+          action:t="warning"
+          shouldFadeOut:b=no
+          isOverFade:b=no
+          time:r=20
+          priority:i=10
+          target_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          team:t="Both"
+        }
+      }
+
+      else_actions{
+      }
+    }
+  }
+
+  smoke{
+    isCategory:b=yes
+    is_enabled:b=yes
+
+    tele1{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.1
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="smoke_squad_01"
+          target:t="area_01"
+        }
+      }
+
+      actions{
+        unitMoveTo{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          target:t="tele_e_a01"
+          target_marking:i=0
+          waypointReachedDist:r=10
+          recalculatePathDist:r=-1
+          follow_target:b=no
+          teleportHeightType:t="target"
+          useUnitHeightForTele:b=no
+          shouldKeepFormation:b=no
+          teleportHeightValue:r=1000
+          horizontalDirectionForTeleport:b=yes
+          fastClimb:b=no
+          destTimeMode:b=no
+          object:t="smoke_squad_01"
+          move_type:t="teleport"
+          useForTriggerFiltered:b=yes
+          lookat:t="lookat_01"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    tele2{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.1
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="smoke_squad_01"
+          target:t="area_02"
+        }
+      }
+
+      actions{
+        unitMoveTo{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          target:t="tele_e_a02"
+          target_marking:i=0
+          waypointReachedDist:r=10
+          recalculatePathDist:r=-1
+          follow_target:b=no
+          teleportHeightType:t="target"
+          useUnitHeightForTele:b=no
+          shouldKeepFormation:b=no
+          teleportHeightValue:r=1000
+          horizontalDirectionForTeleport:b=yes
+          fastClimb:b=no
+          destTimeMode:b=no
+          object:t="smoke_squad_01"
+          move_type:t="teleport"
+          useForTriggerFiltered:b=yes
+          lookat:t="lookat_01"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    tele3{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.1
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="smoke_squad_01"
+          target:t="area_03"
+        }
+      }
+
+      actions{
+        unitMoveTo{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          target:t="tele_e_a03"
+          target_marking:i=0
+          waypointReachedDist:r=10
+          recalculatePathDist:r=-1
+          follow_target:b=no
+          teleportHeightType:t="target"
+          useUnitHeightForTele:b=no
+          shouldKeepFormation:b=no
+          teleportHeightValue:r=1000
+          horizontalDirectionForTeleport:b=yes
+          fastClimb:b=no
+          destTimeMode:b=no
+          object:t="smoke_squad_01"
+          move_type:t="teleport"
+          useForTriggerFiltered:b=yes
+          lookat:t="lookat_01"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    tele4{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.1
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="smoke_squad_01"
+          target:t="area_04"
+        }
+      }
+
+      actions{
+        unitMoveTo{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          target:t="tele_e_a04"
+          target_marking:i=0
+          waypointReachedDist:r=10
+          recalculatePathDist:r=-1
+          follow_target:b=no
+          teleportHeightType:t="target"
+          useUnitHeightForTele:b=no
+          shouldKeepFormation:b=no
+          teleportHeightValue:r=1000
+          horizontalDirectionForTeleport:b=yes
+          fastClimb:b=no
+          destTimeMode:b=no
+          object:t="smoke_squad_01"
+          move_type:t="teleport"
+          useForTriggerFiltered:b=yes
+          lookat:t="lookat_01"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    tele5{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=0.1
+        }
+      }
+
+      conditions{
+        unitWhenInArea{
+          math:t="3D"
+          object_type:t="isAlive"
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          check_objects:t="any"
+          object:t="smoke_squad_01"
+          target:t="area_05"
+        }
+      }
+
+      actions{
+        unitMoveTo{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          target:t="tele_e_a05"
+          target_marking:i=0
+          waypointReachedDist:r=10
+          recalculatePathDist:r=-1
+          follow_target:b=no
+          teleportHeightType:t="target"
+          useUnitHeightForTele:b=no
+          shouldKeepFormation:b=no
+          teleportHeightValue:r=1000
+          horizontalDirectionForTeleport:b=yes
+          fastClimb:b=no
+          destTimeMode:b=no
+          object:t="smoke_squad_01"
+          move_type:t="teleport"
+          useForTriggerFiltered:b=yes
+          lookat:t="lookat_01"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    settings{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=5
+        }
+      }
+
+      conditions{
+      }
+
+      actions{
+        unitSetStealth{
+          set:b=yes
+          radius:r=10
+          target:t="smoke_squad_01"
+          team:t="Both"
+        }
+
+        unitSetProperties{
+          object_marking:i=0
+          object_var_name:t=""
+          object_var_comp_op:t="equal"
+          object_var_value:i=0
+          object:t="smoke_squad_01"
+          targetableByAi:b=no
+          isImmortal:b=yes
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    "Repeated settings"{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+        periodicEvent{
+          time:r=10
+        }
+      }
+
+      conditions{
+      }
+
+      actions{
+        unitRestore{
+          ressurectIfDead:b=yes
+          fullRestore:b=yes
+          target_marking:i=0
+          target:t="smoke_squad_01"
+          ammoRestore:b=yes
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    start{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+        periodicEvent{
+          time:r=1
+        }
+      }
+
+      conditions{
+      }
+
+      actions{
+        unitPutToSleep{
+          target:t="smoke_squad_01"
+          target:t="structures_03"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    Random{
+      isCategory:b=yes
+      is_enabled:b=yes
+
+      RNG{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=yes
+        }
+
+        events{
+          periodicEvent{
+            time:r=100
+          }
+        }
+
+        conditions{
+        }
+
+        actions{
+          varSetRandomInt{
+            var:t="Integer1"
+            from:i=1
+            to_not_including:i=3
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      IF1{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=yes
+        }
+
+        events{
+          periodicEvent{
+            time:r=300
+          }
+        }
+
+        conditions{
+          varCompareInt{
+            var_value:t="Integer1"
+            value:i=1
+            comparasion_func:t="equal"
+          }
+        }
+
+        actions{
+          unitWakeUp{
+            target:t="smoke_squad_01"
+            target:t="structures_03"
+          }
+
+          wait{
+            time:r=40
+          }
+
+          unitPutToSleep{
+            target:t="smoke_squad_01"
+            target:t="structures_03"
+          }
+        }
+
+        else_actions{
+        }
+      }
+    }
+
+    Disabling{
+      isCategory:b=yes
+      is_enabled:b=yes
+
+      "Spawn for 60 and other after 60"{
+        is_enabled:b=yes
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+          periodicEvent{
+            time:r=1
+          }
+        }
+
+        conditions{
+        }
+
+        actions{
+          missionMarkAsRespawnPoint{
+            loc_name:t="Spawn to enable smoke events"
+            spawnEffect:b=no
+            isStrictSpawn:b=no
+            resetStrictSpawnIndex:b=no
+            isAirfield:b=no
+            isUnit:b=no
+            forceCreate:b=no
+            useExisting:b=no
+            isIndividual:b=no
+            onlyOnePlayerPerSpawnPoint:b=no
+            removeAreas:b=no
+            replaceAreas:b=no
+            canSpawnOnNeutral:b=yes
+            showOnMap:b=yes
+            radius:r=-1
+            target:t="groundSpawn01"
+            team:t="Both"
+            disableAfter:i=60
+
+            tags{
+              tank:b=yes
+            }
+          }
+
+          wait{
+            time:r=65
+          }
+
+          unitPutToSleep{
+            target:t="balloon01"
+          }
+
+          triggerDisable{
+            target:t="Shooting allowed"
+          }
+
+          triggerEnable{
+            target:t="Destruction"
+          }
+
+          wait{
+            time:r=10
+          }
+
+          triggerDisable{
+            target:t="Destruction"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      "Balloon gone"{
+        is_enabled:b=yes
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+          periodicEvent{
+            time:r=1
+          }
+        }
+
+        conditions{
+          unitWhenStatus{
+            object_type:t="isKilled"
+            check_objects:t="any"
+            object_marking:i=0
+            object_var_name:t=""
+            object_var_comp_op:t="equal"
+            object_var_value:i=0
+            target_type:t="isAlive"
+            check_period:r=1
+            object:t="balloon01"
+          }
+        }
+
+        actions{
+          unitRestore{
+            target_marking:i=0
+            ressurectIfDead:b=yes
+            fullRestore:b=yes
+            target:t="balloon01"
+          }
+
+          unitPutToSleep{
+            target:t="balloon01"
+          }
+
+          triggerEnable{
+            target:t="IF1"
+            target:t="RNG"
+            target:t="Destruction"
+          }
+
+          moAddMissionObjective{
+            target:t="Random smoke events have been enabled."
+            object_var_comp_op:t="equal"
+            object_var_name:t=""
+          }
+
+          triggerDisable{
+            target:t="Shooting allowed"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      Destruction{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=yes
+        }
+
+        events{
+          periodicEvent{
+            time:r=0.1
+          }
+        }
+
+        conditions{
+          unitWhenInArea{
+            math:t="3D"
+            object_type:t="isAlive"
+            object_marking:i=0
+            object_var_name:t=""
+            object_var_comp_op:t="equal"
+            check_objects:t="any"
+            object:t="players_squad"
+            target:t="castle_area"
+          }
+        }
+
+        actions{
+          unitDamage{
+            power:r=1
+            useEffect:b=no
+            countEffects:i=1
+            delay:p2=1, 1
+            offset:p3=0, 0, 0
+            radiusOffset:p2=10, 15
+            target:t="players_squad"
+            fireAmmo:b=yes
+            explodeAmmo:b=yes
+            doExplosion:b=yes
+            useForTriggerFiltered:b=yes
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      "Shooting allowed"{
+        is_enabled:b=yes
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=yes
+        }
+
+        events{
+          periodicEvent{
+            time:r=0.5
+          }
+        }
+
+        conditions{
+          unitWhenInArea{
+            math:t="3D"
+            object_type:t="isAlive"
+            object_marking:i=0
+            object_var_name:t=""
+            object_var_comp_op:t="equal"
+            check_objects:t="any"
+            object:t="players_squad"
+            target:t="castle_area"
+          }
+        }
+
+        actions{
+          unitSetProperties{
+            object_marking:i=0
+            object_var_name:t=""
+            object_var_comp_op:t="equal"
+            object_var_value:i=0
+            object:t="players_squad"
+            useForTriggerFiltered:b=yes
+            cannotShoot:b=no
+          }
+        }
+
+        else_actions{
+        }
+      }
+    }
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  "Random smoke events have been enabled."{
+    is_enabled:b=no
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=9999999
+      team:t="Both"
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  "This mission is made by wwwwEPwwwww"{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=9999999
+      team:t="Both"
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+}
+
+variables{
+  Integer1:i=0
+}
+
+dialogs{
+}
+
+airfields{
+}
+
+effects{
+}
+
+units{
+  tankModels{
+    name:t="Btank_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1821.26]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_02"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1823.55]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_03"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1825.84]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_04"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1828.12]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_05"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1830.41]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_06"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1832.69]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_07"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1834.98]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_08"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1837.26]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_09"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1839.55]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_10"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1841.83]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_11"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1844.12]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_12"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1846.41]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_13"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1848.69]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_14"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1850.98]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_15"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1853.26]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_16"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1855.55]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_17"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1857.83]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_18"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1860.12]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_19"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1862.41]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_20"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1864.69]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_21"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1866.98]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_22"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1869.26]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_23"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1871.55]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_24"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1873.83]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_25"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1876.12]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_26"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1878.41]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_27"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1880.69]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_28"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1882.98]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_29"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1885.26]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_30"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1887.55]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_31"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1889.83]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Btank_32"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2829.9, -521.907, 1892.12]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1821.26]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_02"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1824.15]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_03"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1827.05]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_04"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1829.94]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_05"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1832.83]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_06"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1835.72]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_07"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1838.61]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_08"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1841.5]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_09"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1844.39]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_10"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1847.28]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_11"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1850.17]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_12"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1853.06]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_13"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1855.96]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_14"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1858.85]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_15"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1861.74]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_16"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1864.63]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_17"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1867.52]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_18"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1870.41]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_19"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1873.3]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_20"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1876.19]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_21"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1879.08]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_22"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1881.97]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_23"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1884.87]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_24"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1887.76]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_25"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1890.65]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_26"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1893.54]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_27"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1896.43]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_28"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1899.32]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_29"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1902.21]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_30"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1905.1]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_31"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1907.99]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="Atank_32"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2885.14, -521.907, 1910.88]]
+    unit_class:t="aaa_dummy"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="players_squad"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2854.45, -526.22, 1772.26]]
+
+    props{
+      object_marking:i=0
+      squad_members:t="Btank_01"
+      squad_members:t="Btank_02"
+      squad_members:t="Btank_03"
+      squad_members:t="Btank_04"
+      squad_members:t="Btank_05"
+      squad_members:t="Btank_06"
+      squad_members:t="Btank_07"
+      squad_members:t="Btank_08"
+      squad_members:t="Btank_09"
+      squad_members:t="Btank_10"
+      squad_members:t="Btank_11"
+      squad_members:t="Btank_12"
+      squad_members:t="Btank_13"
+      squad_members:t="Btank_14"
+      squad_members:t="Btank_15"
+      squad_members:t="Btank_16"
+      squad_members:t="Btank_17"
+      squad_members:t="Btank_18"
+      squad_members:t="Btank_19"
+      squad_members:t="Btank_20"
+      squad_members:t="Btank_21"
+      squad_members:t="Btank_22"
+      squad_members:t="Btank_23"
+      squad_members:t="Btank_24"
+      squad_members:t="Btank_25"
+      squad_members:t="Btank_26"
+      squad_members:t="Btank_27"
+      squad_members:t="Btank_28"
+      squad_members:t="Btank_29"
+      squad_members:t="Btank_30"
+      squad_members:t="Btank_31"
+      squad_members:t="Btank_32"
+      squad_members:t="Atank_01"
+      squad_members:t="Atank_02"
+      squad_members:t="Atank_03"
+      squad_members:t="Atank_04"
+      squad_members:t="Atank_05"
+      squad_members:t="Atank_06"
+      squad_members:t="Atank_07"
+      squad_members:t="Atank_08"
+      squad_members:t="Atank_09"
+      squad_members:t="Atank_10"
+      squad_members:t="Atank_11"
+      squad_members:t="Atank_12"
+      squad_members:t="Atank_13"
+      squad_members:t="Atank_14"
+      squad_members:t="Atank_15"
+      squad_members:t="Atank_16"
+      squad_members:t="Atank_17"
+      squad_members:t="Atank_18"
+      squad_members:t="Atank_19"
+      squad_members:t="Atank_20"
+      squad_members:t="Atank_21"
+      squad_members:t="Atank_22"
+      squad_members:t="Atank_23"
+      squad_members:t="Atank_24"
+      squad_members:t="Atank_25"
+      squad_members:t="Atank_26"
+      squad_members:t="Atank_27"
+      squad_members:t="Atank_28"
+      squad_members:t="Atank_29"
+      squad_members:t="Atank_30"
+      squad_members:t="Atank_31"
+      squad_members:t="Atank_32"
+    }
+  }
+
+  structures{
+    name:t="structures_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [900, 500, -960]]
+    unit_class:t="beton_simple_br"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      targetableByAi:b=no
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_02"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [900, 500, -1384.15]]
+    unit_class:t="beton_simple_br"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      targetableByAi:b=no
+    }
+
+    way{
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_01"
+    tm:m=[[0.291259, 0, 0] [0, 1, 0] [0, 0, 1] [899.967, 490.425, -1030.38]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_02"
+    tm:m=[[8.33877e-09, 0, 0.11045] [0, 1, 0] [-1, 0, 7.54979e-08] [912.805, 490.525, -1050.01]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_03"
+    tm:m=[[8.33877e-09, 0, 0.11045] [0, 1, 0] [-1, 0, 7.54979e-08] [912.695, 490.525, -1065.42]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_04"
+    tm:m=[[-0.11045, 0, 1.66775e-08] [0, 1, 0] [-5.02299e-08, 0, -0.332657] [928.764, 490.425, -1057.63]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_05"
+    tm:m=[[0.187995, 0, 0] [0, 1, 0] [0, 0, 1] [898.049, 490.425, -1084.84]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_06"
+    tm:m=[[0.187995, 0, 0] [0, 1, 0] [0, 0, 0.650358] [904.288, 490.534, -1096.18]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_07"
+    tm:m=[[0.179294, 0, -0.0565312] [0.102847, 0.939693, 0.32619] [0.183772, -0.222436, 0.582851] [899.101, 495.534, -1123.08]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_08"
+    tm:m=[[0.179294, 0, -0.0565312] [-0.102847, 0.939693, -0.32619] [0.183772, 0.222436, 0.582851] [896.728, 495.525, -1130.37]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_09"
+    tm:m=[[8.33877e-09, 0, 0.11045] [0, 1, 0] [-1.24849, 0, 9.42586e-08] [910.389, 490.425, -1149.61]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_19"
+    tm:m=[[-0.291259, 0, 4.39789e-08] [0, 1, 0] [-1.50996e-07, 0, -1] [900.011, 490.424, -1312.19]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_20"
+    tm:m=[[-2.50163e-08, 0, -0.11045] [0, 1, 0] [1, 0, -2.26494e-07] [887.172, 490.524, -1292.56]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_21"
+    tm:m=[[-2.50163e-08, 0, -0.11045] [0, 1, 0] [1, 0, -2.26494e-07] [887.283, 490.524, -1277.15]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_22"
+    tm:m=[[0.11045, 0, -3.33551e-08] [0, 1, 0] [1.0046e-07, 0, 0.332657] [871.214, 490.424, -1284.94]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_23"
+    tm:m=[[-0.187995, 0, 2.83864e-08] [0, 1, 0] [-1.50996e-07, 0, -1] [901.929, 490.424, -1257.73]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_18"
+    tm:m=[[-2.50163e-08, 0, -0.11045] [0, 1, 0] [1.24849, 0, -2.82776e-07] [889.589, 490.425, -1192.96]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_10"
+    tm:m=[[0.107829, 0, -0.153996] [0, 1, 0] [1.82883, 0, 1.28056] [900.054, 490.525, -1170.95]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  squad{
+    name:t="structure_squad_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [367.522, -5.6637, -1182.45]]
+
+    props{
+      object_marking:i=0
+      squad_members:t="structures_01"
+      squad_members:t="structures_02"
+      squad_members:t="objectGroups_01"
+      squad_members:t="objectGroups_02"
+      squad_members:t="objectGroups_03"
+      squad_members:t="objectGroups_04"
+      squad_members:t="objectGroups_05"
+      squad_members:t="objectGroups_06"
+      squad_members:t="objectGroups_07"
+      squad_members:t="objectGroups_08"
+      squad_members:t="objectGroups_09"
+      squad_members:t="objectGroups_19"
+      squad_members:t="objectGroups_20"
+      squad_members:t="objectGroups_21"
+      squad_members:t="objectGroups_22"
+      squad_members:t="objectGroups_23"
+      squad_members:t="objectGroups_18"
+      squad_members:t="objectGroups_10"
+      squad_members:t="objectGroups_11"
+      squad_members:t="objectGroups_16"
+      squad_members:t="objectGroups_12"
+      squad_members:t="objectGroups_13"
+      squad_members:t="objectGroups_14"
+      squad_members:t="objectGroups_15"
+      squad_members:t="objectGroups_17"
+      squad_members:t="objectGroups_28"
+      squad_members:t="objectGroups_31"
+      squad_members:t="objectGroups_27"
+      squad_members:t="objectGroups_29"
+      squad_members:t="structures_03"
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_11"
+    tm:m=[[0.187995, 0, 0] [0, 1, 0] [0, 0, 0.0975537] [891.377, 490.484, -1146.02]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_16"
+    tm:m=[[-0.187995, 0, -2.83865e-08] [0, 1, 0] [9.82013e-08, 0, -0.650358] [895.706, 490.534, -1246.25]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_12"
+    tm:m=[[-0.179294, 0, 0.0565312] [0.102847, 0.939693, 0.32619] [-0.183772, 0.222436, -0.582851] [903.266, 495.525, -1212.07]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_13"
+    tm:m=[[-0.179294, 0, 0.0565312] [-0.102847, 0.939693, -0.32619] [-0.183772, -0.222436, -0.582851] [900.892, 495.534, -1219.36]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_14"
+    tm:m=[[-0.187995, 0, -2.83865e-08] [0, 1, 0] [1.47302e-08, 0, -0.0975537] [908.617, 490.484, -1196.42]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_15"
+    tm:m=[[-0.0478557, 0, 0.0478557] [0, 1, 0] [-1.37962, 0, -1.37962] [928.864, 490.324, -1216.36]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_17"
+    tm:m=[[-0.0676782, 0, 7.45058e-09] [0, 1, 0] [-2.13169e-07, 0, -1.16297] [953.334, 490.224, -1171.51]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_28"
+    tm:m=[[-0.0478557, 0, -0.0478557] [0, 1, 0] [1.35973, 0, -1.35973] [929.138, 490.324, -1127.06]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_31"
+    tm:m=[[0.0676782, 0, -1.76697e-08] [0, 1, 0] [3.88772e-07, 0, 1.16297] [846.536, 490.224, -1171.41]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_27"
+    tm:m=[[0.0478557, 0, 0.0478557] [0, 1, 0] [-1.35973, 0, 1.35973] [870.732, 490.324, -1215.86]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="objectGroups_29"
+    tm:m=[[0.0478557, 0, -0.0478557] [0, 1, 0] [1.37962, 0, 1.37962] [871.006, 490.324, -1126.56]]
+    unit_class:t="det_af_concrete_wall_flat_roof_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_02"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-611.092, 5.24062, -962.442]]
+    unit_class:t="us_xm1_chrysler"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t="tank_weapon_preset_default"
+    bullets0:t="105mm_us_M416_Smoke"
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=100
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=0
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      targetAir:b=no
+      targetGnd:b=yes
+      accuracy:r=1
+      targetableByAi:b=no
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="structures_03"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [732.022, 505, -1168.01]]
+    unit_class:t="beton_simple_br"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      targetableByAi:b=no
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_03"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-611.092, 5.24062, -953.471]]
+    unit_class:t="us_xm1_chrysler"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t="tank_weapon_preset_default"
+    bullets0:t="105mm_us_M416_Smoke"
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=100
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=0
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      targetAir:b=no
+      targetGnd:b=yes
+      accuracy:r=1
+      targetableByAi:b=no
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_04"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-611.092, 5.24062, -943.291]]
+    unit_class:t="us_xm1_chrysler"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t="tank_weapon_preset_default"
+    bullets0:t="105mm_us_M416_Smoke"
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=100
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=0
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      targetAir:b=no
+      targetGnd:b=yes
+      accuracy:r=1
+      targetableByAi:b=no
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_05"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-611.092, 5.24062, -930.253]]
+    unit_class:t="us_xm1_chrysler"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t="tank_weapon_preset_default"
+    bullets0:t="105mm_us_M416_Smoke"
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=100
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=0
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      targetAir:b=no
+      targetGnd:b=yes
+      accuracy:r=1
+      targetableByAi:b=no
+    }
+
+    way{
+    }
+  }
+
+  tankModels{
+    name:t="tankModels_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-611.092, 5.24062, -972.249]]
+    unit_class:t="us_xm1_chrysler"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t="tank_weapon_preset_default"
+    bullets0:t="105mm_us_M416_Smoke"
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=100
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=0
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+      targetAir:b=no
+      targetGnd:b=yes
+      accuracy:r=1
+      targetableByAi:b=no
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="smoke_squad_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-582.724, 5.24062, -954.949]]
+
+    props{
+      object_marking:i=0
+      squad_members:t="tankModels_02"
+      squad_members:t="tankModels_03"
+      squad_members:t="tankModels_04"
+      squad_members:t="tankModels_05"
+      squad_members:t="tankModels_01"
+    }
+  }
+
+  structures{
+    name:t="balloon01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-2331.46, 199.483, -960.563]]
+    unit_class:t="barrage_balloon_b_unit"
+    objLayer:i=2
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+
+    props{
+      army:i=0
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t="Made by wwwwEPwwww"
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+}
+
+areas{
+  Aspawnarea_01{
+    type:t="Sphere"
+    tm:m=[[4.37479, 0, -0.191008] [0, 4.37896, 0] [0.191008, 0, 4.37479] [-686.503, 249.389, -1712.55]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  Bspawnarea_01{
+    type:t="Sphere"
+    tm:m=[[4.22975, 0, 1.13336] [0, 4.37896, 0] [-1.13336, 0, 4.22975] [-694.823, 249.951, -1731.43]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_s_02{
+    type:t="Sphere"
+    tm:m=[[15.2181, 0, 0] [0, 15.2181, 0] [0, 0, 15.2181] [-694.596, 246.441, -1731.36]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_s_01{
+    type:t="Sphere"
+    tm:m=[[15.2181, 0, 0] [0, 15.2181, 0] [0, 0, 15.2181] [-686.429, 246.441, -1712.48]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_e_01{
+    type:t="Sphere"
+    tm:m=[[2.9804, 0, 0] [0, 2.9804, 0] [0, 0, 2.9804] [899.921, 514.87, -959.701]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  lookat_01{
+    type:t="Point"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [901.413, 497, -1174.21]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_e_02{
+    type:t="Sphere"
+    tm:m=[[2.9804, 0, 0] [0, 2.9804, 0] [0, 0, 2.9804] [899.883, 516.099, -1383.21]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  B_home{
+    type:t="Box"
+    tm:m=[[31.6599, 0, 0] [0, 18.9591, 0] [0, 0, 124.509] [899.534, 500.943, -1392.45]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  A_home{
+    type:t="Box"
+    tm:m=[[31.6599, 0, 0] [0, 18.9591, 0] [0, 0, 124.509] [899.534, 500.943, -951.606]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  air_spawn_zone_01{
+    type:t="Sphere"
+    tm:m=[[-2.9804, 0, 1.19209e-07] [0, 2.9804, 0] [-1.19209e-07, 0, -2.9804] [2558.74, 600, -1072.03]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_e_a01{
+    type:t="Sphere"
+    tm:m=[[2.9804, 0, 0] [0, 2.9804, 0] [0, 0, 2.9804] [731.879, 529.87, -1128.94]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_e_a02{
+    type:t="Sphere"
+    tm:m=[[2.9804, 0, 0] [0, 2.9804, 0] [0, 0, 2.9804] [731.879, 529.87, -1146.59]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_e_a03{
+    type:t="Sphere"
+    tm:m=[[2.9804, 0, 0] [0, 2.9804, 0] [0, 0, 2.9804] [731.879, 529.87, -1166.55]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_e_a04{
+    type:t="Sphere"
+    tm:m=[[2.9804, 0, 0] [0, 2.9804, 0] [0, 0, 2.9804] [731.879, 529.87, -1187.2]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  tele_e_a05{
+    type:t="Sphere"
+    tm:m=[[2.9804, 0, 0] [0, 2.9804, 0] [0, 0, 2.9804] [731.879, 529.87, -1208.38]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_01{
+    type:t="Sphere"
+    tm:m=[[11.2207, 0, 0] [0, 11.2207, 0] [0, 0, 11.2207] [-611.935, 3.79958, -972.999]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_02{
+    type:t="Sphere"
+    tm:m=[[10.1945, 0, 0] [0, 10.1945, 0] [0, 0, 10.1945] [-611.458, 3.79303, -962.742]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_03{
+    type:t="Sphere"
+    tm:m=[[11.3355, 0, 0] [0, 11.3355, 0] [0, 0, 11.3355] [-610.939, 3.79311, -953.345]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_04{
+    type:t="Sphere"
+    tm:m=[[12.2105, 0, 0] [0, 12.2105, 0] [0, 0, 12.2105] [-611.58, 3.78957, -942.36]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  area_05{
+    type:t="Sphere"
+    tm:m=[[11.9938, 0, 0] [0, 11.9938, 0] [0, 0, 11.9938] [-611.859, 3.79467, -928.428]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  groundSpawn01{
+    type:t="Sphere"
+    tm:m=[[4.28947, 0, 2.73269] [0, 5.08598, 0] [-2.73269, 0, 4.28947] [-2349.64, 202.33, -973.963]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  castle_area{
+    type:t="Sphere"
+    tm:m=[[205.818, 0, 0] [0, 205.818, 0] [0, 0, 205.818] [-2311.49, 193.914, -981.841]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+}
+
+objLayers{
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+}
+
+wayPoints{
+}
