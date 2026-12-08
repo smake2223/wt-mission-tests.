@@ -337,6 +337,42 @@ dialogs{}
 airfields{}
 effects{}
 units{
+  objectGroups{
+    name:t="barrier_measure_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2362.58, 6.50944, 1981.4]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="barrier_measure_02"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2367.6, 6.50944, 1981.4]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="barrier_measure_03"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2372.6, 6.50944, 1981.4]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
   armada{
     name:t="T1_Player_01"
     tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-1000, 400, -1100]]
@@ -1853,30 +1889,6 @@ units{
       squad_members:t="race_spawn_30"
       squad_members:t="race_spawn_32"
       squad_members:t="race_spawn_31"
-    }
-  }
-
-  objectGroups{
-    name:t="objectGroups_01"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [1826.13, 6.51724, 2628.5]]
-    unit_class:t="det_road_block_with_bags_c"
-    objLayer:i=2
-
-    props{
-      army:i=2
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="objectGroups_02"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2371.67, 6.50944, 2125.08]]
-    unit_class:t="det_road_block_with_bags_a"
-    objLayer:i=2
-
-    props{
-      army:i=2
-      active:b=yes
     }
   }
 }
