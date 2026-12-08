@@ -85,10 +85,10 @@ mission_settings{
     allowEmptyTeams:b=yes
     openDiffLevels:b=yes
     noRespawns:b=no
-    gt_mp_tickets:b=no
+    gt_mp_tickets:b=yes
     gt_mp_capture:b=no
-    scoreLimit:i=100000
-    deathPenaltyMul:r=0
+    scoreLimit:i=6000
+    deathPenaltyMul:r=1
     timeLimit:i=60
     country_allies:t="usa"
     country_axis:t="germany"
@@ -821,6 +821,19 @@ triggers{
           type_attack_helicopter:b=no
           type_utility_helicopter:b=no
         }
+      }
+
+      missionBattleArea{
+        air:b=no
+        ground:b=yes
+        mapArea:b=yes
+        airMapArea:b=no
+        killArea:b=no
+        detectionArea:b=no
+        killOutOfBattleArea:b=yes
+        area:t="ground_battle_area"
+        newGridHorizontalCellCount:i=0
+        team:t="Both"
       }
     }
 
@@ -3817,7 +3830,7 @@ areas{
 
   air_spawn_bombers{
     type:t="Sphere"
-    tm:m=[[211.137, 0, 0] [0, 211.137, 0] [0, 0, 211.137] [3646.13, 2000, -4493.51]]
+    tm:m=[[211.137, 0, 0] [0, 211.137, 0] [0, 0, 211.137] [4152.05, 2000, -4729.79]]
     objLayer:i=0
 
     props{}
@@ -3834,6 +3847,14 @@ areas{
   air_spawn_fighters{
     type:t="Sphere"
     tm:m=[[409.745, 0, 0] [0, 409.745, 0] [0, 0, 409.745] [8960.86, 1000, -8253.14]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  ground_battle_area{
+    type:t="Box"
+    tm:m=[[2821.55, 0, 0] [0, 1000.08, 0] [0, 0.000244141, 2767.12] [329.414, 5.1405, -73.6201]]
     objLayer:i=0
 
     props{}
