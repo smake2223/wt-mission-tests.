@@ -1,0 +1,401 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+  player{
+    army:i=1
+    wing:t="T1_Player_01"
+    wing:t="T1_Player_02"
+  }
+
+  player_teamB{
+    army:i=2
+    wing:t="T2_Player_01"
+    wing:t="T2_Player_02"
+  }
+
+  mission{
+    name:t="sun_city_circuit_test"
+    level:t="levels/avg_israel.bin"
+    type:t="domination"
+    environment:t="Day"
+    weather:t="good"
+    locName:t="Sun City Circuit - Checkpoint Test"
+    gt_race:b=yes
+    gt_mp_tickets:b=no
+    gt_mp_capture:b=no
+    raceLaps:i=1
+    raceWinners:i=1
+    timeLimit:i=30
+    deathPenaltyMul:r=0
+    noRespawns:b=no
+    allowEmptyTeams:b=yes
+    openDiffLevels:b=yes
+    country_axis:t="germany"
+    country_allies:t="ussr"
+    campaign:t="UserMissions"
+    useTankBots:b=no
+    optionalTakeOff:b=no
+  }
+}
+
+imports{}
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  register_grid{
+    is_enabled:b=yes
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+    events{
+      initMission{}
+    }
+    conditions{}
+    actions{
+      missionMarkAsRespawnPoint{
+        loc_name:t="Starting Grid"
+        target:t="race_grid"
+        team:t="Both"
+        object_type:t="any"
+        spawnEffect:b=no
+        radius:r=-1
+        isStrictSpawn:b=yes
+        isAirfield:b=no
+        isUnit:b=no
+        isIndividual:b=no
+        onlyOnePlayerPerSpawnPoint:b=yes
+        canSpawnOnNeutral:b=yes
+        showOnMap:b=yes
+        tags{
+          air:b=no
+          helicopter:b=no
+          ship:b=no
+          boat:b=no
+          tank:b=yes
+          type_heavy_tank:b=yes
+          type_medium_tank:b=yes
+          type_light_tank:b=yes
+          type_tank_destroyer:b=yes
+          type_spaa:b=yes
+        }
+      }
+    }
+    else_actions{}
+  }
+
+  start_race{
+    is_enabled:b=yes
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+    events{
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+    conditions{}
+    actions{
+      beginRaceMode{
+        tankRace:b=yes
+        checkAreaPrefix:t="checkpoint_"
+        waypointsPrefix:t="checkpoint_"
+        doubleWaypoints:b=yes
+        waypointScale:r=1
+        laps:i=1
+        winners:i=1
+        respawnVerticalOffset:r=0
+        respawnForwardOffset:r=0
+        statisticsScreenAfterFinish:b=yes
+        reverse:b=no
+        isPathClosed:b=no
+        defaultTimeToDisableWeapon:r=0
+      }
+    }
+    else_actions{}
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+}
+
+variables{}
+dialogs{}
+airfields{}
+effects{}
+units{
+  armada{
+    name:t="T1_Player_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-1000, 400, -1100]]
+    unit_class:t="dummy_plane"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3
+        col_distances:r=3
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{}
+  }
+
+  armada{
+    name:t="T1_Player_02"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-990, 400, -1100]]
+    unit_class:t="dummy_plane"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3
+        col_distances:r=3
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{}
+  }
+
+  armada{
+    name:t="T2_Player_01"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-1000, 400, -1200]]
+    unit_class:t="dummy_plane"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3
+        col_distances:r=3
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{}
+  }
+
+  armada{
+    name:t="T2_Player_02"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-990, 400, -1200]]
+    unit_class:t="dummy_plane"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70
+      floating_distance:r=50
+      minimum_distance_to_earth:r=20
+      altLimit:r=6000
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3
+        col_distances:r=3
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{}
+  }
+
+  area_squad{
+    name:t="race_grid"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2377.25, 6.50944, 1927.27]]
+    props{
+      squad_members:t="race_spawn_01"
+      squad_members:t="race_spawn_02"
+      squad_members:t="race_spawn_03"
+      squad_members:t="race_spawn_04"
+    }
+  }
+}
+areas{
+  race_spawn_01{
+    type:t="Point"
+    tm:m=[[0, 0, 1] [0, 1, 0] [-1, 0, 0] [2366.59, 6.50944, 1934.21]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  race_spawn_02{
+    type:t="Point"
+    tm:m=[[0, 0, 1] [0, 1, 0] [-1, 0, 0] [2381.75, 6.50944, 1927.27]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  race_spawn_03{
+    type:t="Point"
+    tm:m=[[0, 0, 1] [0, 1, 0] [-1, 0, 0] [2366.68, 6.50944, 1918.13]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  race_spawn_04{
+    type:t="Point"
+    tm:m=[[0, 0, 1] [0, 1, 0] [-1, 0, 0] [2381.86, 6.50944, 1913.55]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  checkpoint_01{
+    type:t="Box"
+    tm:m=[[-34.1, 0, 0] [0, 10.1053, 0] [0, 0, -15.89] [2377.25, 6.50944, 2005.09]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  checkpoint_02{
+    type:t="Box"
+    tm:m=[[-36.9624, 0, 0] [0, 7.70085, 0] [0, 0, -22.5811] [2377.45, 6.49213, 2226.15]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  checkpoint_03{
+    type:t="Box"
+    tm:m=[[19.0474, 0, 0] [0, 5.65794, 0] [0, 0, 34.0935] [2286.47, 6.4279, 2385.32]]
+    objLayer:i=0
+
+    props{}
+  }
+}
+
+objLayers{
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+}
+
+wayPoints{}
