@@ -52,18 +52,17 @@ mission_settings{
     name:t="caribbean_race"
     level:t="levels/caribbean_islands.bin"
     type:t="domination"
-    restoreType:t="attempts"
     optionalTakeOff:b=no
     campaign:t="pacific"
     environment:t="Day"
     weather:t="clear"
     missionDebriefing:t=""
     missionBriefing:t=""
-    killLimit:i=10
     chapter:t="ffa"
     gt_free_for_all:b=yes
     locName:t="[Race] Caribbean Islands"
     gt_race:b=yes
+    gt_mp_tickets:b=no
     openDiffLevels:b=yes
     timeLimit:i=30
     country_axis:t="germany"
@@ -71,6 +70,9 @@ mission_settings{
     raceLaps:i=1
     raceWinners:i=1
     raceForceCannotShoot:b=yes
+    noRespawns:b=no
+    scoreLimit:i=100000
+    deathPenaltyMul:r=0
     difficulty:t=""
 
     tags{
