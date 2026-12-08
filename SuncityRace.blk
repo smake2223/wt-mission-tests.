@@ -337,6 +337,246 @@ dialogs{}
 airfields{}
 effects{}
 units{
+  objectGroups{
+    name:t="wall_01_barrier_01"
+    tm:m=[[0.99711114, 0, 0.07595635] [0, 1, 0] [-0.07595635, 0, 0.99711114] [1808.32700, 6.51725, 2642.86779]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_01_barrier_02"
+    tm:m=[[0.99711114, 0, 0.07595635] [0, 1, 0] [-0.07595635, 0, 0.99711114] [1817.30100, 6.51725, 2643.55139]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_01_barrier_03"
+    tm:m=[[0.99711114, 0, 0.07595635] [0, 1, 0] [-0.07595635, 0, 0.99711114] [1826.27500, 6.51725, 2644.23500]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_01_barrier_04"
+    tm:m=[[0.99711114, 0, 0.07595635] [0, 1, 0] [-0.07595635, 0, 0.99711114] [1835.24900, 6.51725, 2644.91861]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_01_barrier_05"
+    tm:m=[[0.99711114, 0, 0.07595635] [0, 1, 0] [-0.07595635, 0, 0.99711114] [1844.22300, 6.51725, 2645.60221]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_02_barrier_01"
+    tm:m=[[0.02444531, 0, -0.99970117] [0, 1, 0] [0.99970117, 0, 0.02444531] [1701.30000, 6.51725, 2569.96866]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_02_barrier_02"
+    tm:m=[[0.02444531, 0, -0.99970117] [0, 1, 0] [0.99970117, 0, 0.02444531] [1701.08166, 6.51725, 2578.89744]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_02_barrier_03"
+    tm:m=[[0.02444531, 0, -0.99970117] [0, 1, 0] [0.99970117, 0, 0.02444531] [1700.86333, 6.51725, 2587.82622]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_02_barrier_04"
+    tm:m=[[0.02444531, 0, -0.99970117] [0, 1, 0] [0.99970117, 0, 0.02444531] [1700.64500, 6.51725, 2596.75500]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_02_barrier_05"
+    tm:m=[[0.02444531, 0, -0.99970117] [0, 1, 0] [0.99970117, 0, 0.02444531] [1700.42667, 6.51725, 2605.68378]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_02_barrier_06"
+    tm:m=[[0.02444531, 0, -0.99970117] [0, 1, 0] [0.99970117, 0, 0.02444531] [1700.20834, 6.51725, 2614.61256]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_02_barrier_07"
+    tm:m=[[0.02444531, 0, -0.99970117] [0, 1, 0] [0.99970117, 0, 0.02444531] [1699.99000, 6.51725, 2623.54134]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_03_barrier_01"
+    tm:m=[[0.99999969, 0, -0.00079344] [0, 1, 0] [0.00079344, 0, 0.99999969] [1738.40500, 6.50944, 2426.11429]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_03_barrier_02"
+    tm:m=[[0.99999969, 0, -0.00079344] [0, 1, 0] [0.00079344, 0, 0.99999969] [1729.40500, 6.50944, 2426.12143]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_03_barrier_03"
+    tm:m=[[0.99999969, 0, -0.00079344] [0, 1, 0] [0.00079344, 0, 0.99999969] [1720.40500, 6.50944, 2426.12857]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_03_barrier_04"
+    tm:m=[[0.99999969, 0, -0.00079344] [0, 1, 0] [0.00079344, 0, 0.99999969] [1711.40500, 6.50944, 2426.13571]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_04_barrier_01"
+    tm:m=[[0.01061082, 0, 0.99994370] [0, 1, 0] [-0.99994370, 0, 0.01061082] [1202.77725, 6.52622, 1590.26525]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_04_barrier_02"
+    tm:m=[[0.01061082, 0, 0.99994370] [0, 1, 0] [-0.99994370, 0, 0.01061082] [1202.87275, 6.51638, 1599.26475]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_05_barrier_01"
+    tm:m=[[0.99976576, 0, -0.02164297] [0, 1, 0] [0.02164297, 0, 0.99976576] [1195.72105, 6.46900, 1312.93739]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_05_barrier_02"
+    tm:m=[[0.99976576, 0, -0.02164297] [0, 1, 0] [0.02164297, 0, 0.99976576] [1190.39895, 6.51568, 1313.05261]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
   armada{
     name:t="T1_Player_01"
     tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-1000, 400, -1100]]
