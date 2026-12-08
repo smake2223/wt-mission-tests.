@@ -50,9 +50,10 @@ mission_settings{
     weather:t="good"
     locName:t="Sun City Circuit - Full Circuit Test"
     gt_race:b=yes
+    raceForceCannotShoot:b=yes
     gt_mp_tickets:b=no
     gt_mp_capture:b=no
-    raceLaps:i=3
+    raceLaps:i=2
     raceWinners:i=1
     timeLimit:i=30
     deathPenaltyMul:r=0
@@ -135,7 +136,7 @@ triggers{
         waypointsPrefix:t="checkpoint_"
         doubleWaypoints:b=yes
         waypointScale:r=1
-        laps:i=3
+        laps:i=2
         winners:i=1
         respawnVerticalOffset:r=0
         respawnForwardOffset:r=0
@@ -144,7 +145,181 @@ triggers{
         isPathClosed:b=yes
         defaultTimeToDisableWeapon:r=0
       }
+
+      triggerEnable{
+        target:t="Players_Active"
+      }
     }
+    else_actions{}
+  }
+
+  Players_Active{
+    is_enabled:b=no
+    comments:t="Start the countdown after the first player becomes active"
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+      periodicEvent{
+        time:r=0.1
+      }
+    }
+
+    conditions{
+      unitWhenStatus{
+        object_type:t="isActive"
+        check_objects:t="any"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        target_type:t="isAlive"
+        check_period:r=1
+        object:t="All_Players"
+      }
+    }
+
+    actions{
+      unitSetProperties{
+        object:t="All_Players"
+        cannotMove:b=yes
+      }
+
+      unitSetProperties{
+        object:t="All_Players"
+        cannotShoot:b=yes
+      }
+
+      triggerEnable{
+        target:t="Block_Weapons"
+      }
+
+      triggerEnable{
+        target:t="Race_Countdown_20"
+      }
+    }
+
+    else_actions{}
+  }
+
+  Race_Countdown_20{
+    is_enabled:b=no
+    comments:t="One tick per second; player movement unlocked after countdown"
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+      periodicEvent{
+        time:r=1
+      }
+    }
+
+    conditions{
+      varCompareInt{
+        var_value:t="start_time_integer"
+        value:i=1
+        comparasion_func:t="notLess"
+      }
+    }
+
+    actions{
+      unitSetProperties{
+        object:t="All_Players"
+        cannotMove:b=yes
+      }
+
+      varSetString{
+        value:t=""
+        var:t="start_hint_string"
+      }
+
+      varAddString{
+        value:t=""
+        input_var:t="start_time_integer"
+        digits:i=2
+        var:t="start_hint_string"
+      }
+
+      playHint{
+        hintType:t="standard"
+        name:t="@start_hint_string"
+        action:t="show"
+        shouldFadeOut:b=no
+        isOverFade:b=no
+        time:r=1
+        priority:i=0
+        target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+      }
+
+      varModify{
+        operator:t="subAB"
+        value:r=1
+        var:t="start_time_integer"
+      }
+    }
+
+    else_actions{
+      unitSetProperties{
+        object:t="All_Players"
+        cannotMove:b=no
+      }
+
+      playHint{
+        hintType:t="standard"
+        name:t="GO!"
+        action:t="show"
+        shouldFadeOut:b=yes
+        isOverFade:b=no
+        time:r=2
+        priority:i=0
+        target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+      }
+
+      triggerDisable{
+        target:t="Race_Countdown_20"
+      }
+    }
+  }
+
+  Block_Weapons{
+    is_enabled:b=no
+    comments:t="Reapply cannotShoot for player vehicles, including respawns; test in custom battle"
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+      periodicEvent{
+        time:r=1
+      }
+    }
+
+    conditions{}
+
+    actions{
+      unitSetProperties{
+        object:t="All_Players"
+        cannotShoot:b=yes
+      }
+    }
+
     else_actions{}
   }
 }
@@ -154,7 +329,10 @@ mission_objectives{
   is_enabled:b=yes
 }
 
-variables{}
+variables{
+  start_hint_string:t=""
+  start_time_integer:i=20
+}
 dialogs{}
 airfields{}
 effects{}
@@ -1597,6 +1775,46 @@ units{
     }
 
     way{}
+  }
+
+  squad{
+    name:t="All_Players"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2377.25, 6.50944, 1927.27]]
+
+    props{
+      squad_members:t="T1_Player_01"
+      squad_members:t="T1_Player_02"
+      squad_members:t="T1_Player_03"
+      squad_members:t="T1_Player_04"
+      squad_members:t="T1_Player_05"
+      squad_members:t="T1_Player_06"
+      squad_members:t="T1_Player_07"
+      squad_members:t="T1_Player_08"
+      squad_members:t="T1_Player_09"
+      squad_members:t="T1_Player_10"
+      squad_members:t="T1_Player_11"
+      squad_members:t="T1_Player_12"
+      squad_members:t="T1_Player_13"
+      squad_members:t="T1_Player_14"
+      squad_members:t="T1_Player_15"
+      squad_members:t="T1_Player_16"
+      squad_members:t="T2_Player_01"
+      squad_members:t="T2_Player_02"
+      squad_members:t="T2_Player_03"
+      squad_members:t="T2_Player_04"
+      squad_members:t="T2_Player_05"
+      squad_members:t="T2_Player_06"
+      squad_members:t="T2_Player_07"
+      squad_members:t="T2_Player_08"
+      squad_members:t="T2_Player_09"
+      squad_members:t="T2_Player_10"
+      squad_members:t="T2_Player_11"
+      squad_members:t="T2_Player_12"
+      squad_members:t="T2_Player_13"
+      squad_members:t="T2_Player_14"
+      squad_members:t="T2_Player_15"
+      squad_members:t="T2_Player_16"
+    }
   }
 
   area_squad{
