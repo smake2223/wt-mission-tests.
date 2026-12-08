@@ -351,7 +351,7 @@ units{
 
   objectGroups{
     name:t="barrier_measure_02"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2367.6, 6.50944, 1981.4]]
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2370.58, 6.50944, 1981.4]]
     unit_class:t="det_road_block_with_bags_a"
     objLayer:i=2
 
@@ -363,7 +363,7 @@ units{
 
   objectGroups{
     name:t="barrier_measure_03"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2372.6, 6.50944, 1981.4]]
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2378.58, 6.50944, 1981.4]]
     unit_class:t="det_road_block_with_bags_a"
     objLayer:i=2
 
