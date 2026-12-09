@@ -43,14 +43,18 @@ mission_settings{
   }
 
   mission{
-    name:t="japan_rally_exploration"
+    name:t="japan_rally_checkpoint_test"
     level:t="levels/avg_japan.bin"
     type:t="domination"
     environment:t="Day"
     weather:t="good"
-    locName:t="Japan Rally - Exploration and Collision Test"
+    locName:t="Japan Rally - 3 Checkpoint Test"
 
 
+    gt_race:b=yes
+    raceForceCannotShoot:b=yes
+    raceLaps:i=1
+    raceWinners:i=1
     gt_mp_tickets:b=no
     gt_mp_capture:b=no
 
@@ -129,6 +133,185 @@ triggers{
     else_actions{}
   }
 
+  start_race{
+    is_enabled:b=yes
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+    events{
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+    conditions{}
+    actions{
+      beginRaceMode{
+        tankRace:b=yes
+        checkAreaPrefix:t="Checkpoint_"
+        waypointsPrefix:t="Checkpoint_"
+        doubleWaypoints:b=yes
+        waypointScale:r=1
+        laps:i=1
+        winners:i=1
+        respawnVerticalOffset:r=0
+        respawnForwardOffset:r=0
+        statisticsScreenAfterFinish:b=yes
+        reverse:b=no
+        isPathClosed:b=no
+        defaultTimeToDisableWeapon:r=0
+      }
+
+      triggerEnable{
+        target:t="Players_Active"
+      }
+    }
+    else_actions{}
+  }
+
+  Players_Active{
+    is_enabled:b=no
+    comments:t="Start the countdown after the first player becomes active"
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+      periodicEvent{
+        time:r=0.1
+      }
+    }
+
+    conditions{
+      unitWhenStatus{
+        object_type:t="isActive"
+        check_objects:t="any"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        target_type:t="isAlive"
+        check_period:r=1
+        object:t="All_Players"
+      }
+    }
+
+    actions{
+      unitSetProperties{
+        object:t="All_Players"
+        cannotMove:b=yes
+      }
+
+      unitSetProperties{
+        object:t="All_Players"
+        cannotShoot:b=yes
+      }
+
+      triggerEnable{
+        target:t="Block_Weapons"
+      }
+
+      triggerEnable{
+        target:t="Race_Countdown_20"
+      }
+    }
+
+    else_actions{}
+  }
+
+  Race_Countdown_20{
+    is_enabled:b=no
+    comments:t="One tick per second; player movement unlocked after countdown"
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+      periodicEvent{
+        time:r=1
+      }
+    }
+
+    conditions{
+      varCompareInt{
+        var_value:t="start_time_integer"
+        value:i=1
+        comparasion_func:t="notLess"
+      }
+    }
+
+    actions{
+      unitSetProperties{
+        object:t="All_Players"
+        cannotMove:b=yes
+      }
+
+      varSetString{
+        value:t=""
+        var:t="start_hint_string"
+      }
+
+      varAddString{
+        value:t=""
+        input_var:t="start_time_integer"
+        digits:i=2
+        var:t="start_hint_string"
+      }
+
+      playHint{
+        hintType:t="standard"
+        name:t="@start_hint_string"
+        action:t="show"
+        shouldFadeOut:b=no
+        isOverFade:b=no
+        time:r=1
+        priority:i=0
+        target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+      }
+
+      varModify{
+        operator:t="subAB"
+        value:r=1
+        var:t="start_time_integer"
+      }
+    }
+
+    else_actions{
+      unitSetProperties{
+        object:t="All_Players"
+        cannotMove:b=no
+      }
+
+      playHint{
+        hintType:t="standard"
+        name:t="GO!"
+        action:t="show"
+        shouldFadeOut:b=yes
+        isOverFade:b=no
+        time:r=2
+        priority:i=0
+        target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+      }
+
+      triggerDisable{
+        target:t="Race_Countdown_20"
+      }
+    }
+  }
+
   Block_Weapons{
     is_enabled:b=yes
     comments:t="Reapply cannotShoot for player vehicles, including respawns; test in custom battle"
@@ -191,7 +374,10 @@ mission_objectives{
   is_enabled:b=yes
 }
 
-variables{}
+variables{
+  start_hint_string:t=""
+  start_time_integer:i=20
+}
 dialogs{}
 airfields{}
 effects{}
@@ -1700,7 +1886,7 @@ areas{
 
   Ground_spawn_01{
     type:t="Point"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [1898.91, 349.389, 1337.52]]
+    tm:m=[[0.10452846, 0, 0.99452190] [0, 1, 0] [-0.99452190, 0, 0.10452846] [1898.91, 349.389, 1337.52]]
     objLayer:i=0
 
     props{}
@@ -1708,7 +1894,7 @@ areas{
 
   Ground_spawn_02{
     type:t="Point"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [1906.75, 349.114, 1336.27]]
+    tm:m=[[0.10452846, 0, 0.99452190] [0, 1, 0] [-0.99452190, 0, 0.10452846] [1906.75, 349.114, 1336.27]]
     objLayer:i=0
 
     props{}
@@ -1716,7 +1902,7 @@ areas{
 
   Ground_spawn_03{
     type:t="Point"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [1907.48, 350.36, 1321.26]]
+    tm:m=[[0.10452846, 0, 0.99452190] [0, 1, 0] [-0.99452190, 0, 0.10452846] [1907.48, 350.36, 1321.26]]
     objLayer:i=0
 
     props{}
@@ -1724,7 +1910,7 @@ areas{
 
   Ground_spawn_04{
     type:t="Point"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [1899.26, 350.805, 1320.66]]
+    tm:m=[[0.10452846, 0, 0.99452190] [0, 1, 0] [-0.99452190, 0, 0.10452846] [1899.26, 350.805, 1320.66]]
     objLayer:i=0
 
     props{}
@@ -1732,7 +1918,7 @@ areas{
 
   Ground_spawn_05{
     type:t="Point"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [1910.3, 352.21, 1303.63]]
+    tm:m=[[0.10452846, 0, 0.99452190] [0, 1, 0] [-0.99452190, 0, 0.10452846] [1910.3, 352.21, 1303.63]]
     objLayer:i=0
 
     props{}
@@ -1740,7 +1926,31 @@ areas{
 
   Ground_spawn_06{
     type:t="Point"
-    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [1900.63, 352.498, 1302.92]]
+    tm:m=[[0.10452846, 0, 0.99452190] [0, 1, 0] [-0.99452190, 0, 0.10452846] [1900.63, 352.498, 1302.92]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_01{
+    type:t="Sphere"
+    tm:m=[[35.0288, 0, 0] [0, 35.0288, 0] [0, 0, 35.0288] [1905.87, 347.751, 1376.8]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_02{
+    type:t="Sphere"
+    tm:m=[[24.0134, 0, 0] [0, 24.0134, 0] [0, 0, 24.0134] [1896.81, 346.916, 1519.13]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_03{
+    type:t="Sphere"
+    tm:m=[[24.1781, 0, 0] [0, 24.1781, 0] [0, 0, 24.1781] [1790.43, 348.548, 1608.1]]
     objLayer:i=0
 
     props{}
