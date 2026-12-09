@@ -43,12 +43,12 @@ mission_settings{
   }
 
   mission{
-    name:t="japan_rally_checkpoint_test"
+    name:t="japan_rally"
     level:t="levels/avg_japan.bin"
     type:t="domination"
     environment:t="Day"
     weather:t="good"
-    locName:t="Japan Rally - 3 Checkpoint Test"
+    locName:t="Japan Rally"
 
 
     gt_race:b=yes
@@ -382,6 +382,66 @@ dialogs{}
 airfields{}
 effects{}
 units{
+  objectGroups{
+    name:t="wall_01_barrier_01"
+    tm:m=[[0.94158383, 0, 0.33677870] [0, 1, 0] [-0.33677870, 0, 0.94158383] [2654.09600, 351.11420, 1926.14400]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_01_barrier_02"
+    tm:m=[[0.94158383, 0, 0.33677870] [0, 1, 0] [-0.33677870, 0, 0.94158383] [2661.10800, 351.07660, 1928.65200]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_01_barrier_03"
+    tm:m=[[0.94158383, 0, 0.33677870] [0, 1, 0] [-0.33677870, 0, 0.94158383] [2668.12000, 351.03900, 1931.16000]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_01_barrier_04"
+    tm:m=[[0.94158383, 0, 0.33677870] [0, 1, 0] [-0.33677870, 0, 0.94158383] [2675.13200, 351.00140, 1933.66800]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="wall_01_barrier_05"
+    tm:m=[[0.94158383, 0, 0.33677870] [0, 1, 0] [-0.33677870, 0, 0.94158383] [2682.14400, 350.96380, 1936.17600]]
+    unit_class:t="det_road_block_with_bags_a"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
   armada{
     name:t="T1_Player_01"
     tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [-1000, 400, -1100]]
@@ -1951,6 +2011,478 @@ areas{
   Checkpoint_03{
     type:t="Sphere"
     tm:m=[[24.1781, 0, 0] [0, 24.1781, 0] [0, 0, 24.1781] [1790.43, 348.548, 1608.1]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_04{
+    type:t="Sphere"
+    tm:m=[[35.2298, 0, 0] [0, 35.2298, 0] [0, 0, 35.2298] [1670.3, 347.77, 1667.66]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_05{
+    type:t="Sphere"
+    tm:m=[[24.4726, 0, 0] [0, 24.4726, 0] [0, 0, 24.4726] [1647.88, 347.374, 1744.78]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_06{
+    type:t="Sphere"
+    tm:m=[[20.419, 0, 0] [0, 20.419, 0] [0, 0, 20.419] [1679.88, 355.469, 1809.2]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_07{
+    type:t="Sphere"
+    tm:m=[[24.7438, 0, 0] [0, 24.7438, 0] [0, 0, 24.7438] [1655.64, 361.253, 1910.04]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_08{
+    type:t="Sphere"
+    tm:m=[[21.7642, 0, 0] [0, 21.7642, 0] [0, 0, 21.7642] [1615.72, 353.756, 2069.03]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_09{
+    type:t="Sphere"
+    tm:m=[[24.2887, 0, 0] [0, 24.2887, 0] [0, 0, 24.2887] [1544.13, 338.599, 2146.67]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_10{
+    type:t="Sphere"
+    tm:m=[[18.6241, 0, 0] [0, 18.6241, 0] [0, 0, 18.6241] [1529.19, 337.197, 2212.05]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_11{
+    type:t="Sphere"
+    tm:m=[[18.4666, 0, 0] [0, 18.4666, 0] [0, 0, 18.4666] [1613.12, 343.692, 2260.39]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_12{
+    type:t="Sphere"
+    tm:m=[[27.8579, 0, 0] [0, 27.8579, 0] [0, 0, 27.8579] [1684.72, 347.358, 2286.45]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_13{
+    type:t="Sphere"
+    tm:m=[[31.1054, 0, 0] [0, 31.1054, 0] [0, 0, 31.1054] [1751.52, 346.529, 2357.02]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_14{
+    type:t="Sphere"
+    tm:m=[[31.0837, 0, 0] [0, 31.0837, 0] [0, 0, 31.0837] [1859.58, 353.305, 2428.21]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_15{
+    type:t="Sphere"
+    tm:m=[[20.6118, 0, 0] [0, 20.6118, 0] [0, 0, 20.6118] [1924.71, 343.569, 2539.01]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_16{
+    type:t="Sphere"
+    tm:m=[[20.6024, 0, 0] [0, 20.6024, 0] [0, 0, 20.6024] [1989.94, 339.212, 2598.75]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_17{
+    type:t="Sphere"
+    tm:m=[[18.9476, 0, 0] [0, 18.9476, 0] [0, 0, 18.9476] [2058.32, 341.954, 2618.16]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_18{
+    type:t="Sphere"
+    tm:m=[[27.2341, 0, 0] [0, 27.2341, 0] [0, 0, 27.2341] [2073.79, 342.095, 2571.3]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_19{
+    type:t="Sphere"
+    tm:m=[[22.1179, 0, 0] [0, 22.1179, 0] [0, 0, 22.1179] [2033.3, 347.334, 2501.75]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_20{
+    type:t="Sphere"
+    tm:m=[[17.61, 0, 0] [0, 17.61, 0] [0, 0, 17.61] [2015.19, 353.127, 2449.61]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_21{
+    type:t="Sphere"
+    tm:m=[[21.6857, 0, 0] [0, 21.6857, 0] [0, 0, 21.6857] [2049.14, 356.634, 2388.73]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_22{
+    type:t="Sphere"
+    tm:m=[[23.129, 0, 0] [0, 23.129, 0] [0, 0, 23.129] [2043.94, 360.122, 2339.04]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_23{
+    type:t="Sphere"
+    tm:m=[[18.3335, 0, 0] [0, 18.3335, 0] [0, 0, 18.3335] [2004.63, 360.62, 2283.47]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_24{
+    type:t="Sphere"
+    tm:m=[[17.1594, 0, 0] [0, 17.1594, 0] [0, 0, 17.1594] [1947.79, 361.14, 2242.84]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_25{
+    type:t="Sphere"
+    tm:m=[[32.533, 0, 0] [0, 32.533, 0] [0, 0, 32.533] [1876.14, 361.57, 2248.77]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_26{
+    type:t="Sphere"
+    tm:m=[[24.3485, 0, 0] [0, 24.3485, 0] [0, 0, 24.3485] [1827.37, 361.062, 2180.36]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_27{
+    type:t="Sphere"
+    tm:m=[[26.7904, 0, 0] [0, 26.7904, 0] [0, 0, 26.7904] [1900.08, 360.884, 2118.57]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_28{
+    type:t="Sphere"
+    tm:m=[[25.6645, 0, 0] [0, 25.6645, 0] [0, 0, 25.6645] [1932.03, 360.886, 2056.92]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_29{
+    type:t="Sphere"
+    tm:m=[[24.4413, 0, 0] [0, 24.4413, 0] [0, 0, 24.4413] [1951.38, 360.913, 2019.15]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_30{
+    type:t="Sphere"
+    tm:m=[[26.5471, 0, 0] [0, 26.5471, 0] [0, 0, 26.5471] [2101.08, 361.543, 1921.27]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_31{
+    type:t="Sphere"
+    tm:m=[[27.4585, 0, 0] [0, 27.4585, 0] [0, 0, 27.4585] [2223.98, 360.207, 1817.7]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_32{
+    type:t="Sphere"
+    tm:m=[[26.0127, 0, 0] [0, 26.0127, 0] [0, 0, 26.0127] [2208.51, 355.348, 1605.99]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_33{
+    type:t="Sphere"
+    tm:m=[[21.3632, 0, 0] [0, 21.3632, 0] [0, 0, 21.3632] [2192.64, 352.548, 1388.99]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_34{
+    type:t="Sphere"
+    tm:m=[[19.2292, 0, 0] [0, 19.2292, 0] [0, 0, 19.2292] [2238.04, 352.101, 1363.19]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_35{
+    type:t="Sphere"
+    tm:m=[[18.4076, 0, 0] [0, 18.4076, 0] [0, 0, 18.4076] [2293.88, 352.903, 1337.14]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_36{
+    type:t="Sphere"
+    tm:m=[[16.9839, 0, 0] [0, 16.9839, 0] [0, 0, 16.9839] [2397.59, 355.836, 1336.77]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_37{
+    type:t="Sphere"
+    tm:m=[[21.0885, 0, 0] [0, 21.0885, 0] [0, 0, 21.0885] [2489.52, 353.551, 1360.48]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_38{
+    type:t="Sphere"
+    tm:m=[[16.4357, 0, 0] [0, 16.4357, 0] [0, 0, 16.4357] [2547.87, 352.226, 1389.62]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_39{
+    type:t="Sphere"
+    tm:m=[[16.6206, 0, 0] [0, 16.6206, 0] [0, 0, 16.6206] [2610.32, 351.216, 1462.16]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_40{
+    type:t="Sphere"
+    tm:m=[[18.0279, 0, 0] [0, 18.0279, 0] [0, 0, 18.0279] [2637.45, 350.971, 1541]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_41{
+    type:t="Sphere"
+    tm:m=[[23.0905, 0, 0] [0, 23.0905, 0] [0, 0, 23.0905] [2668.8, 351.859, 1584.38]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_42{
+    type:t="Sphere"
+    tm:m=[[25.8293, 0, 0] [0, 25.8293, 0] [0, 0, 25.8293] [2725.81, 350.368, 1603.19]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_43{
+    type:t="Sphere"
+    tm:m=[[21.1549, 0, 0] [0, 21.1549, 0] [0, 0, 21.1549] [2721.97, 352.254, 1658.02]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_44{
+    type:t="Sphere"
+    tm:m=[[26.0333, 0, 0] [0, 26.0333, 0] [0, 0, 26.0333] [2728.42, 351.741, 1713.25]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_45{
+    type:t="Sphere"
+    tm:m=[[31.4014, 0, 0] [0, 31.4014, 0] [0, 0, 31.4014] [2709.43, 351.415, 1837.25]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_46{
+    type:t="Sphere"
+    tm:m=[[22.3889, 0, 0] [0, 22.3889, 0] [0, 0, 22.3889] [2677.69, 351.097, 1925.51]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_47{
+    type:t="Sphere"
+    tm:m=[[36.5678, 0, 0] [0, 36.5678, 0] [0, 0, 36.5678] [2750.62, 349.055, 1973.82]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_48{
+    type:t="Sphere"
+    tm:m=[[37.0666, 0, 0] [0, 37.0666, 0] [0, 0, 37.0666] [2796.21, 336.794, 2184.4]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_49{
+    type:t="Sphere"
+    tm:m=[[32.5417, 0, 0] [0, 32.5417, 0] [0, 0, 32.5417] [2825.16, 331.372, 2293.76]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_50{
+    type:t="Sphere"
+    tm:m=[[26.4945, 0, 0] [0, 26.4945, 0] [0, 0, 26.4945] [2800.53, 329.478, 2361.65]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_51{
+    type:t="Sphere"
+    tm:m=[[34.8338, 0, 0] [0, 34.8338, 0] [0, 0, 34.8338] [2773.9, 330.538, 2442.01]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_52{
+    type:t="Sphere"
+    tm:m=[[24.8197, 0, 0] [0, 24.8197, 0] [0, 0, 24.8197] [2663.8, 330.832, 2545.83]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_53{
+    type:t="Sphere"
+    tm:m=[[23.2573, 0, 0] [0, 23.2573, 0] [0, 0, 23.2573] [2597.95, 333.947, 2587.23]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_54{
+    type:t="Sphere"
+    tm:m=[[27.4386, 0, 0] [0, 27.4386, 0] [0, 0, 27.4386] [2564.51, 337.405, 2627.89]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_55{
+    type:t="Sphere"
+    tm:m=[[26.7218, 0, 0] [0, 26.7218, 0] [0, 0, 26.7218] [2624.45, 337.788, 2676.92]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_56{
+    type:t="Sphere"
+    tm:m=[[26.1876, 0, 0] [0, 26.1876, 0] [0, 0, 26.1876] [2567.15, 339.031, 2750.58]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_57{
+    type:t="Sphere"
+    tm:m=[[29.3465, 0, 0] [0, 29.3465, 0] [0, 0, 29.3465] [2492.47, 340.344, 2814.54]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_58{
+    type:t="Sphere"
+    tm:m=[[32.3536, 0, 0] [0, 32.3536, 0] [0, 0, 32.3536] [2393.98, 340.525, 2865.81]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_59{
+    type:t="Sphere"
+    tm:m=[[29.5615, 0, 0] [0, 29.5615, 0] [0, 0, 29.5615] [2324.67, 340.71, 2952.35]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Checkpoint_60{
+    type:t="Sphere"
+    tm:m=[[33.5738, 0, 0] [0, 33.5738, 0] [0, 0, 33.5738] [2329.85, 337.367, 3043.33]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Wall_Start_01{
+    type:t="Point"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2650.59, 351.133, 1924.89]]
+    objLayer:i=0
+
+    props{}
+  }
+
+  Wall_end_01{
+    type:t="Point"
+    tm:m=[[1, 0, 0] [0, 1, 0] [0, 0, 1] [2685.65, 350.945, 1937.43]]
     objLayer:i=0
 
     props{}
